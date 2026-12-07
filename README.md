@@ -18,6 +18,7 @@ Site estático com as leituras do **Lecionário Comum Revisado** (*Revised Commo
 - **Buscar** — busca full-text em todos os 1097 arquivos de leituras (Pagefind)
 - **Exportar leitura** — copiar texto, baixar Markdown/HTML e compartilhar link resumido nas páginas de leitura
 - **Impressão e boletim** — imprimir referências e/ou reflexão, com destaque opcional da reflexão e layout limpo para papel ou PDF
+- **Modo leitura/devocional** — texto ampliado, temas claro/escuro e menos distrações, com preferências locais mantidas entre leituras
 - **Devocionais** — relatório interno em `/devocionais` com status das reflexões e filtros por ano, estação e preenchimento
 - **Tema dark** com cores litúrgicas por estação (roxo, branco, vermelho, verde)
 - **Deploy automático** para GitHub Pages via GitHub Actions
@@ -123,7 +124,7 @@ npm.cmd run validate
 
 `npm.cmd run validate` executa testes e typecheck da raiz, testes e typecheck de `scripts/`, build Astro e indexação Pagefind.
 
-`npm.cmd test` na raiz valida regras de calendário litúrgico, navegação por data com resolução ferial pelo `sumario.md`, calendário mensal, calendário anual, semana litúrgica quinta–quarta, estação atual, status de devocionais, exportação de leituras, filtros do índice, parsing do `sumario.md` e integridade dos 1097 arquivos de leitura. O teste em `scripts/` valida a proteção contra sobrescrita de devocionais preenchidos.
+`npm.cmd test` na raiz valida regras de calendário litúrgico, navegação por data com resolução ferial pelo `sumario.md`, calendário mensal, calendário anual, semana litúrgica quinta–quarta, estação atual, status de devocionais, exportação de leituras, seleção de seções para impressão, preferências do modo leitura (incluindo armazenamento indisponível), filtros do índice, parsing do `sumario.md` e integridade dos 1097 arquivos de leitura. O teste em `scripts/` valida a proteção contra sobrescrita de devocionais preenchidos.
 
 O build gera o site estático em `dist/` e indexa as páginas com Pagefind. Em 2026-06-30, a validação local gerou 1104 páginas HTML e indexou 1097 páginas de leituras.
 

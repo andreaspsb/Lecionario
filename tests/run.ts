@@ -9,6 +9,7 @@ import './liturgicalWeek.test';
 import './currentSeason.test';
 import './readingExport.test';
 import './readingPrint.test';
+import './readingMode.test';
 import './devotionalStatus.test';
 import './sumarioParser.test';
 import './contentIntegrity.test';

@@ -21,24 +21,6 @@ Cuidados:
 - reaproveitar `src/lib/devotionalStatus.ts`;
 - manter a proteção contra sobrescrita de devocionais preenchidos.
 
-### 3. Modo leitura/devocional
-
-Criar uma visualização mais limpa para leitura pessoal e devocional na tela.
-
-Possíveis recursos:
-- alternância para modo leitura na página individual de leitura;
-- fonte maior e largura de texto mais confortável;
-- redução de navegação secundária, ações e elementos concorrentes;
-- opção de contraste ou tema mais suave para leitura prolongada;
-- foco especial na sequência: título, leituras, reflexão/devocional e navegação essencial.
-
-Valor: melhora o uso do site como ferramenta diária de leitura, oração, estudo e acompanhamento devocional.
-
-Cuidados:
-- não esconder permanentemente ações úteis como copiar/exportar;
-- preservar acessibilidade e legibilidade em mobile;
-- evitar criar uma rota paralela se uma alternância na própria página de leitura resolver bem.
-
 ### 4. Lista de preparação semanal
 
 Criar uma página ou bloco voltado para preparação de culto/estudo da semana litúrgica.
@@ -228,3 +210,4 @@ Estes itens foram sugeridos anteriormente e já fazem parte do projeto:
 - correção de fuso horário para `America/Sao_Paulo`;
 - proteção de devocionais preenchidos contra sobrescrita nos geradores.
 - modo de impressão e boletim nas páginas de leitura: seleção de referências e reflexão, destaque opcional da reflexão e layout de impressão sem navegação, com título, identificação litúrgica e fonte.
+- modo leitura/devocional na própria página: texto ampliado entre 18 e 24 px, largura confortável, temas claro/escuro, navegação secundária oculta e exportação/impressão recolhidas, mas acessíveis. Preferências são salvas no navegador, quando disponível, e mantidas entre leituras; a impressão conserva seu layout próprio.

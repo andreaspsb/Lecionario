@@ -1,0 +1,72 @@
+<div data-reading-mode-controls data-pagefind-ignore class="reading-mode-toolbar reading-screen-only" hidden>
+  <label class="reading-mode-switch">
+    <input type="checkbox" role="switch" data-reading-mode-toggle />
+    <span>Modo leitura</span>
+  </label>
+  <div data-reading-mode-options class="reading-mode-options" hidden>
+    <fieldset class="reading-mode-themes">
+      <legend class="sr-only">Tema de leitura</legend>
+      <label><input type="radio" name="reading-theme" value="dark" checked /> Escuro</label>
+      <label><input type="radio" name="reading-theme" value="light" /> Claro</label>
+    </fieldset>
+    <label class="reading-mode-size">
+      <span>Fonte</span>
+      <input type="range" data-reading-font min="18" max="24" step="2" value="20" />
+      <output data-reading-font-value>20 px</output>
+    </label>
+  </div>
+</div>
+
+<script>
+  import { loadReadingPreferences, saveReadingPreferences } from '../lib/readingMode';
+
+  const toolbar = document.querySelector<HTMLElement>('[data-reading-mode-controls]');
+  const toggle = toolbar?.querySelector<HTMLInputElement>('[data-reading-mode-toggle]');
+  const options = toolbar?.querySelector<HTMLElement>('[data-reading-mode-options]');
+  const font = toolbar?.querySelector<HTMLInputElement>('[data-reading-font]');
+  const fontValue = toolbar?.querySelector<HTMLOutputElement>('[data-reading-font-value]');
+  const themes = toolbar?.querySelectorAll<HTMLInputElement>('input[name="reading-theme"]');
+  const tools = document.querySelector<HTMLDetailsElement>('[data-reading-tools]');
+
+  if (toolbar && toggle && options && font && fontValue && themes) {
+    let storage: Storage | null = null;
+    try { storage = window.localStorage; } catch { /* Storage can be disabled by browser policy. */ }
+    const preferences = loadReadingPreferences(storage);
+    toggle.checked = preferences.enabled;
+    font.value = String(preferences.fontSize);
+    themes.forEach((theme) => { theme.checked = theme.value === preferences.theme; });
+
+    const apply = () => {
+      document.body.dataset.readingMode = String(preferences.enabled);
+      document.body.dataset.readingTheme = preferences.theme;
+      document.body.style.setProperty('--reading-font-size', `${preferences.fontSize / 16}rem`);
+      options.hidden = !preferences.enabled;
+      fontValue.value = `${preferences.fontSize} px`;
+    };
+    toggle.addEventListener('change', () => {
+      preferences.enabled = toggle.checked;
+      if (tools) tools.open = !preferences.enabled;
+      apply();
+      saveReadingPreferences(storage, preferences);
+    });
+    font.addEventListener('input', () => {
+      preferences.fontSize = Number(font.value);
+      apply();
+      saveReadingPreferences(storage, preferences);
+    });
+    themes.forEach((theme) => theme.addEventListener('change', () => {
+      preferences.theme = theme.value === 'light' ? 'light' : 'dark';
+      apply();
+      saveReadingPreferences(storage, preferences);
+    }));
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || event.defaultPrevented || !preferences.enabled) return;
+      toggle.checked = false;
+      toggle.dispatchEvent(new Event('change'));
+      toggle.focus();
+    });
+    if (tools) tools.open = !preferences.enabled;
+    apply();
+    toolbar.hidden = false;
+  }
+</script>

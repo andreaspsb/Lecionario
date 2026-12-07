@@ -8,6 +8,7 @@ import { parseSumarioLinks, type SumarioLink } from '../../lib/sumarioParser';
 import { buildReadingExport } from '../../lib/readingExport';
 import { analyzeDevotionalSource } from '../../lib/devotionalStatus';
 import ReadingPrintControls from '../../components/ReadingPrintControls.astro';
+import ReadingModeControls from '../../components/ReadingModeControls.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('leituras');
@@ -94,7 +95,8 @@ const corBadgeClasses: Record<string, string> = {
 ---
 
 <Base title={tituloDisplay}>
-  <nav class="reading-screen-only mb-5 text-xs text-gray-500" aria-label="Breadcrumb">
+  <ReadingModeControls />
+  <nav data-reading-breadcrumb class="reading-screen-only mb-5 text-xs text-gray-500" aria-label="Breadcrumb">
     <ol class="flex flex-wrap items-center gap-1.5">
       <li>
         <a href={base} class="hover:text-gray-300 transition-colors">Lecionário</a>
@@ -125,7 +127,8 @@ const corBadgeClasses: Record<string, string> = {
     <h1 data-pagefind-meta="title" class="text-2xl font-bold text-white leading-tight">{tituloDisplay}</h1>
   </div>
 
-  <section data-pagefind-ignore class="reading-screen-only mb-8 rounded-xl border border-gray-800 bg-gray-900/40 p-4">
+  <details data-reading-tools data-pagefind-ignore open class="reading-screen-only mb-8 border-y border-gray-800 py-4">
+    <summary class="mb-3 cursor-pointer text-sm font-medium text-gray-300">Exportar e imprimir</summary>
     <div class="flex flex-wrap items-center gap-2">
       <button
         type="button"
@@ -165,7 +168,7 @@ const corBadgeClasses: Record<string, string> = {
     </div>
     <p data-export-status class="mt-3 min-h-5 text-sm text-gray-500" aria-live="polite"></p>
     <ReadingPrintControls hasReflection={hasReflection} />
-  </section>
+  </details>
 
   <script type="application/json" data-reading-export set:html={exportJson} />
 
@@ -189,7 +192,7 @@ const corBadgeClasses: Record<string, string> = {
   <p data-reading-print-source>Fonte: {readingUrl}</p>
 
   <!-- Navegação -->
-  <div class="reading-screen-only mt-12 pt-6 border-t border-gray-800 flex flex-wrap items-center justify-between gap-3">
+  <div data-reading-navigation class="reading-screen-only mt-12 pt-6 border-t border-gray-800 flex flex-wrap items-center justify-between gap-3">
     <div class="flex-1 min-w-[220px]">
       {prev ? (
         <a
