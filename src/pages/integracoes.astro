@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import { getIntegrationSource } from '../lib/integrationSource';
+import { APP_TIME_ZONE } from '../lib/localDate';
+
+const source = await getIntegrationSource();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const updated = new Intl.DateTimeFormat('pt-BR', { timeZone: APP_TIME_ZONE, dateStyle: 'short', timeStyle: 'short' }).format(source.generatedAt);
+const currentYear = source.years[1];
+const resources = [
+  { filename: 'hoje.json', title: 'Leitura da data e próximos dias', detail: `JSON · Referência: ${source.snapshot.referenceDate} · Até 14 próximos dias` },
+  { filename: 'leituras.atom', title: 'Leituras diárias — Atom', detail: 'Últimas 14 datas · Ferial, domingo ou festa' },
+  { filename: 'leituras.rss', title: 'Leituras diárias — RSS', detail: 'Últimas 14 datas · Ferial, domingo ou festa' },
+  { filename: 'calendario.ics', title: 'Calendário para assinatura', detail: `iCalendar · Domingos e festas · ${currentYear}–${currentYear + 1} · Dia inteiro` },
+];
+---
+
+<Base title="Feeds e calendários" description="JSON, RSS, Atom e iCalendar do Lecionário Comum Revisado">
+  <header class="mb-6">
+    <h1 class="text-3xl font-bold text-gray-100">Feeds e calendários</h1>
+    <p class="mt-3 text-sm text-gray-400">Atualizado em {updated} · America/Sao_Paulo</p>
+  </header>
+  <p data-integration-stale data-reference-date={source.snapshot.referenceDate} hidden class="mb-6 border-l-2 border-amber-500 pl-4 text-sm text-amber-200">A referência publicada está desatualizada. Última referência: {source.snapshot.referenceDate}.</p>
+  <p data-integration-status role="status" class="mb-4 min-h-5 text-sm text-gray-400"></p>
+
+  <ul class="divide-y divide-gray-800 border-y border-gray-800">
+    {resources.map((resource) => (
+      <li class="integration-row py-5">
+        <div class="min-w-0">
+          <h2 class="font-semibold text-gray-100">{resource.title}</h2>
+          <p class="mt-2 text-sm text-gray-400">{resource.detail}</p>
+          <code class="mt-2 block break-all text-xs text-gray-500">{source.baseUrl}/feeds/{resource.filename}</code>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a class="integration-action" href={`${base}/feeds/${resource.filename}`}>Abrir</a>
+          <button class="integration-action" type="button" data-copy-integration={`${source.baseUrl}/feeds/${resource.filename}`} aria-label={`Copiar URL: ${resource.title}`}>Copiar URL</button>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <section class="mt-10" aria-labelledby="annual-integration-title">
+    <h2 id="annual-integration-title" class="mb-4 text-lg font-semibold text-gray-100">Arquivos por ano civil</h2>
+    <ul class="divide-y divide-gray-800">
+      {source.years.map((year) => (
+        <li class="flex flex-wrap items-center justify-between gap-3 py-4">
+          <h3 class="font-medium text-gray-100">{year}</h3>
+          <div class="flex flex-wrap gap-3">
+            <a class="integration-action" href={`${base}/feeds/calendario-${year}.json`}>JSON {year}</a>
+            <a class="integration-action" download href={`${base}/feeds/calendario-${year}.ics`}>Baixar .ics {year}</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mt-10 border-t border-gray-800 pt-6" aria-labelledby="integration-coverage-title">
+    <h2 id="integration-coverage-title" class="mb-4 text-lg font-semibold text-gray-100">Cobertura da fonte</h2>
+    {source.coverage.map((item) => (
+      <details class="border-b border-gray-800 py-4">
+        <summary class="cursor-pointer text-sm text-gray-300">{item.year} · {item.resolved} datas resolvidas · {item.unavailableDates.length} indisponíveis</summary>
+        <p class="mt-3 break-words text-sm text-amber-200">{item.unavailableDates.length ? item.unavailableDates.join(', ') : 'Nenhuma data indisponível.'}</p>
+      </details>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .integration-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+  .integration-row > div:first-child { flex: 1 1 22rem; }
+  .integration-action { display: inline-block; min-height: 2.5rem; border: 1px solid #4b5563; border-radius: 4px; padding: 0.5rem 0.75rem; color: #d1d5db; font-size: 0.875rem; }
+  .integration-action:hover { background: #1f2937; }
+  .integration-action:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 3px; }
+</style>
+
+<script>
+  import { copyReadingText } from '../lib/readingActions';
+  import { getTodayInAppTimeZone, toIsoDate } from '../lib/localDate';
+
+  const status = document.querySelector('[data-integration-status]');
+  const stale = document.querySelector<HTMLElement>('[data-integration-stale]');
+  if (stale) stale.hidden = stale.dataset.referenceDate === toIsoDate(getTodayInAppTimeZone());
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-integration]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      try {
+        await copyReadingText(button.dataset.copyIntegration ?? '');
+        if (status) status.textContent = 'URL copiada.';
+      } catch { if (status) status.textContent = 'Não foi possível copiar a URL.'; }
+    });
+  });
+</script>

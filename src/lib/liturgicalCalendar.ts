@@ -37,8 +37,8 @@ export function calcularPascoa(year: number): Date {
 export function calcularInicioAdvento(year: number): Date {
   const natal = new Date(year, 11, 25); // 25/dez
   const diaSemana = natal.getDay(); // 0=Dom ... 6=Sab
-  // Recua até o domingo anterior (ou hoje se já for domingo)
-  const diff = diaSemana === 0 ? -21 : -(diaSemana + 21);
+  // O próprio Natal não conta entre os quatro domingos anteriores.
+  const diff = diaSemana === 0 ? -28 : -(diaSemana + 21);
   const advento = new Date(natal);
   advento.setDate(natal.getDate() + diff);
   return advento;
@@ -74,6 +74,11 @@ function mesmoDia(a: Date, b: Date): boolean {
   );
 }
 
+function civilDaysBetween(start: Date, end: Date): number {
+  return (Date.UTC(end.getFullYear(), end.getMonth(), end.getDate())
+    - Date.UTC(start.getFullYear(), start.getMonth(), start.getDate())) / 86400000;
+}
+
 /** Retorna true se a data está dentro do intervalo [inicio, fim) */
 function entreInclusive(data: Date, inicio: Date, fim: Date): boolean {
   return data >= inicio && data < fim;
@@ -81,7 +86,7 @@ function entreInclusive(data: Date, inicio: Date, fim: Date): boolean {
 
 /**
  * Dado uma data, retorna o arquivo .md correspondente ao dia litúrgico.
- * Foca em domingos e datas-chave; dias feriais retornam o domingo mais próximo.
+ * Foca em domingos e datas-chave; a resolução ferial pertence a dateNavigationCore.
  */
 export function getDiaLiturgico(date: Date): DiaLiturgico | null {
   const year = date.getFullYear();
@@ -98,10 +103,6 @@ export function getDiaLiturgico(date: Date): DiaLiturgico | null {
   const inicioAdventoAno = date >= calcularInicioAdvento(year) ? year : year - 1;
   const inicioAdventoEfetivo = calcularInicioAdvento(inicioAdventoAno);
 
-  // Natal e período natalino
-  const natal = new Date(year, 11, 25);
-  const fimNatal = new Date(year, 0, 13); // 13 de janeiro aprox
-
   // --- Páscoa e entorno ---
   const sextaSanta = new Date(pascoa);
   sextaSanta.setDate(pascoa.getDate() - 2);
@@ -109,6 +110,8 @@ export function getDiaLiturgico(date: Date): DiaLiturgico | null {
   quintaSanta.setDate(pascoa.getDate() - 3);
   const quartaCinzas = new Date(pascoa);
   quartaCinzas.setDate(pascoa.getDate() - 46);
+  const transfiguracao = new Date(quartaCinzas);
+  transfiguracao.setDate(quartaCinzas.getDate() - 3);
   const domingoPalmas = new Date(pascoa);
   domingoPalmas.setDate(pascoa.getDate() - 7);
   const ascensao = new Date(pascoa);
@@ -138,10 +141,14 @@ export function getDiaLiturgico(date: Date): DiaLiturgico | null {
     return { ano, estacao: 'natal', arquivo: `${anoDir}/natal/00c-natividade-proprio3.md`, nome: 'Natividade do Senhor' };
   }
 
-  // Domingos depois do Natal (1º e 2º)
+  // Janeiro pertence ao Natal anterior; os domingos são estritamente após 25/dez.
+  const natalYear = date.getMonth() === 0 ? year - 1 : year;
+  const primeiroDomingoNatal = nextSunday(new Date(natalYear, 11, 26));
+  const epifania = new Date(natalYear + 1, 0, 6);
   for (let i = 0; i < 2; i++) {
-    const dom = nextSunday(new Date(year, 11, 25 + i * 7));
-    if (dom && dom.getMonth() === 11 && mesmoDia(date, dom)) {
+    const dom = new Date(primeiroDomingoNatal);
+    dom.setDate(primeiroDomingoNatal.getDate() + i * 7);
+    if (dom < epifania && mesmoDia(date, dom)) {
       return {
         ano,
         estacao: 'natal',
@@ -149,6 +156,14 @@ export function getDiaLiturgico(date: Date): DiaLiturgico | null {
         nome: `${i === 0 ? 'Primeiro' : 'Segundo'} Domingo após o Natal`,
       };
     }
+  }
+
+  if (mesmoDia(date, new Date(year, 0, 6))) {
+    return { ano, estacao: 'epifania', arquivo: `${anoDir}/epifania/00-epifania.md`, nome: 'Epifania do Senhor' };
+  }
+
+  if (mesmoDia(date, transfiguracao)) {
+    return { ano, estacao: 'epifania', arquivo: `${anoDir}/epifania/transfiguracao.md`, nome: 'Transfiguração do Senhor' };
   }
 
   // Quarta de Cinzas
@@ -209,7 +224,7 @@ export function getDiaLiturgico(date: Date): DiaLiturgico | null {
 
   // Domingos do Tempo Comum (Epifania e após Pentecostes)
   // Encontrar domingos da Epifania (após Batismo do Senhor até Quarta de Cinzas)
-  const batismoSenhor = nextSunday(new Date(year, 0, 6)); // primeiro domingo após 6/jan
+  const batismoSenhor = nextSunday(new Date(year, 0, 7)); // primeiro domingo estritamente após 6/jan
   if (batismoSenhor && date >= batismoSenhor && date < quartaCinzas) {
     if (mesmoDia(date, batismoSenhor)) {
       return { ano, estacao: 'epifania', arquivo: `${anoDir}/epifania/01-domingo.md`, nome: 'Batismo do Senhor' };
@@ -228,19 +243,12 @@ export function getDiaLiturgico(date: Date): DiaLiturgico | null {
   }
 
   // Domingos do Tempo Comum (após Trindade)
-  if (date > trindade) {
-    let semana = 1;
-    let dom = new Date(pentecostes);
-    dom.setDate(dom.getDate() + 7); // começa na semana após pentecostes
-    const fimAno = calcularInicioAdvento(year);
-    while (dom < fimAno) {
-      if (mesmoDia(date, dom)) {
-        const num = String(semana + 3).padStart(2, '0'); // Próprio 5 = 1ª semana após Trindade
-        return { ano, estacao: 'tempo-comum', arquivo: `${anoDir}/tempo-comum/prop${num}-domingo.md`, nome: `Próprio ${semana + 3} — ${semana + 1}º Domingo após Pentecostes` };
-      }
-      semana++;
-      dom.setDate(dom.getDate() + 7);
-    }
+  if (date > trindade && date < calcularInicioAdvento(year) && date.getDay() === 0) {
+    // Próprio 4: domingo entre 29/maio e 4/junho; os seguintes avançam por data civil.
+    const properNumber = 4 + Math.floor(civilDaysBetween(new Date(year, 4, 29), date) / 7);
+    const sundayNumber = Math.round(civilDaysBetween(pentecostes, date) / 7);
+    const num = String(properNumber).padStart(2, '0');
+    return { ano, estacao: 'tempo-comum', arquivo: `${anoDir}/tempo-comum/prop${num}-domingo.md`, nome: `Próprio ${properNumber} — ${sundayNumber}º Domingo após Pentecostes` };
   }
 
   return null;

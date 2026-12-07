@@ -23,7 +23,7 @@ Memoria/Global/decisoes.md
 - `npm run build` na raiz → `astro build && pagefind --site dist --output-path dist/pagefind`
 - `npm run generate` → 222 arquivos dominicais; `npm run generate-daily` → 875 arquivos diários (usa API HTTP Vanderbilt — lento)
 - Saída de conteúdo: `ano-[a|b|c]/[estacao]/` + `sumario.md` na raiz como índice canônico
-- Rotas principais: `/`, `/hoje`, `/data`, `/calendario`, `/calendario-anual`, `/semana`, `/preparar`, `/favoritos`, `/recentes`, `/devocionais`, `/estacao`, `/navegar`, `/buscar`, `/leitura/[...slug]`
+- Rotas principais: `/`, `/hoje`, `/data`, `/calendario`, `/calendario-anual`, `/semana`, `/preparar`, `/favoritos`, `/recentes`, `/integracoes`, `/feeds/[arquivo]`, `/devocionais`, `/estacao`, `/navegar`, `/buscar`, `/leitura/[...slug]`
 - Estações: `advento`, `natal`, `epifania`, `quaresma`, `semana-santa`, `pascoa`, `tempo-comum`
 - Meta de cobertura: **875 arquivos diários, 0 não linkados** no sumario.md
 

@@ -21,22 +21,6 @@ Cuidados:
 - reaproveitar `src/lib/devotionalStatus.ts`;
 - manter a proteção contra sobrescrita de devocionais preenchidos.
 
-### 7. Feeds e integração externa
-
-Oferecer saídas consumíveis por outras ferramentas.
-
-Possíveis formatos:
-- JSON estático com leitura do dia e próximos dias;
-- feed RSS/Atom das leituras diárias;
-- arquivo `.ics` anual com domingos/festas e talvez leituras diárias.
-
-Valor: permite integração com calendários, leitores RSS, automações pessoais e outros sites.
-
-Cuidados:
-- geração deve ocorrer em build time;
-- usar o fuso canônico `America/Sao_Paulo`;
-- decidir se o feed inclui feriais, domingos/festas ou ambos.
-
 ### 8. Busca avançada por metadados
 
 Melhorar a busca além do full-text atual do Pagefind.
@@ -162,3 +146,9 @@ Estes itens foram sugeridos anteriormente e já fazem parte do projeto:
 - preparação semanal em `/preparar`: data de referência calculada no navegador no fuso `America/Sao_Paulo`, leitura da data, sequência quinta–quarta, domingo/festa de referência, status das reflexões, cópia/download Markdown de cada leitura e roteiro resumido com títulos, status e links. Inclui navegação por semanas e próximos domingos/festas da mesma estação e ano, reutilizando a resolução de datas e a ordem de `sumario.md`.
 - favoritos locais: estrela nas páginas de leitura, disponível também no modo leitura, e lista `/favoritos` com busca, filtro por ano e remoção individual. Apenas os identificadores são salvos em `localStorage`, sem login ou sincronização entre dispositivos. A lista segue `sumario.md`, atualiza entre abas e trata dados inválidos e armazenamento indisponível sem anunciar salvamentos que falharam.
 - histórico local em `/recentes`: até 20 leituras distintas, ordenadas pelo acesso mais recente, com reaberturas movendo a leitura para o início. Guarda apenas identificadores, sem horários, em `localStorage`; não registra cópias/exportações em segundo plano. Permite pausar o registro sem apagar a lista e limpar o histórico com confirmação, preservando favoritos e a preferência de registro. Funciona sem login ou backend, atualiza entre abas e trata armazenamento indisponível.
+- feeds e integração externa em `/integracoes`: snapshot JSON da data e próximos dias, RSS/Atom das últimas 14 datas e iCalendar de domingos/festas, além de JSONs e `.ics` por ano civil. Geração estática no fuso `America/Sao_Paulo`, com build diário agendado, validade explícita e lacunas da fonte identificadas. Não inclui textos devocionais. Contratos e limitações em [`integracoes.md`](integracoes.md).
+
+## Pendências identificadas nas integrações
+
+- As lacunas de janeiro, Transfiguração e próprios após Pentecostes foram corrigidas, com regressões em todas as datas de 2025–2028. O histórico e os limites da validação estão em [`integracoes.md`](integracoes.md). A revisão de conteúdo ferial, festas fixas e variantes não é substituída pela verificação de destinos válidos.
+- Tratar as vulnerabilidades preexistentes das dependências, incluindo a classificação crítica reportada para a versão atual do Astro. A instalação dos geradores não atualizou a stack existente; não foi executado `npm audit fix` automático.

@@ -12,9 +12,12 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@date-fns/tz": "^1.5.0",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.2",
     "astro": "^7.0.4",
+    "feed": "^6.0.0",
+    "ical-generator": "^11.1.4",
     "tailwindcss": "^4.3.2"
   },
   "devDependencies": {

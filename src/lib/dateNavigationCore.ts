@@ -113,9 +113,10 @@ export function getReadingForDateWithLinks(
   links: SumarioLinkLike[]
 ): DateReading | null {
   const requestedDate = cloneDate(date);
+  const knownSlugs = new Set(links.map((link) => link.slug));
   const diaDaData = getDiaLiturgico(requestedDate);
 
-  if (diaDaData) {
+  if (diaDaData && knownSlugs.has(toSlug(diaDaData))) {
     return {
       date: requestedDate,
       sourceDate: requestedDate,
@@ -141,7 +142,7 @@ export function getReadingForDateWithLinks(
   const domingoRecente = previousOrSameSunday(requestedDate);
   const diaDomingo = getDiaLiturgico(domingoRecente);
 
-  if (!diaDomingo) {
+  if (!diaDomingo || !knownSlugs.has(toSlug(diaDomingo))) {
     return null;
   }
 

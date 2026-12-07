@@ -22,6 +22,7 @@ Site estático com as leituras do **Lecionário Comum Revisado** (*Revised Commo
 - **Modo leitura/devocional** — texto ampliado, temas claro/escuro e menos distrações, com preferências locais mantidas entre leituras
 - **Favoritos** — marcar leituras e consultar `/favoritos`, com busca e filtro por ano; salvos apenas no navegador, sem conta ou sincronização
 - **Leituras recentes** — `/recentes` mostra as últimas 20 leituras distintas deste navegador, com opção de pausar o registro e limpar o histórico sem alterar favoritos
+- **Feeds e calendários** — `/integracoes` reúne JSON, RSS/Atom e iCalendar gerados no build, com atualização diária agendada e cobertura da fonte explícita; [contratos e limitações](docs/integracoes.md)
 - **Devocionais** — relatório interno em `/devocionais` com status das reflexões e filtros por ano, estação e preenchimento
 - **Tema dark** com cores litúrgicas por estação (roxo, branco, vermelho, verde)
 - **Deploy automático** para GitHub Pages via GitHub Actions
@@ -66,6 +67,8 @@ src/                     # Interface web (Astro + Tailwind)
     preparar.astro       # Preparação semanal por data, exportação e status das reflexões
     favoritos.astro      # Leituras marcadas neste navegador, com busca e filtro por ano
     recentes.astro       # Histórico local, pausa de registro e limpeza com confirmação
+    integracoes.astro    # Endereços de feeds, calendários e cobertura da fonte
+    feeds/[arquivo].ts   # JSON, RSS, Atom e iCalendar estáticos
     devocionais.astro    # Relatório interno de reflexões/devocionais
     estacao.astro        # Sequência da estação litúrgica atual
     navegar.astro        # Índice por ano/estação com filtros
@@ -79,6 +82,8 @@ src/                     # Interface web (Astro + Tailwind)
     favorites.ts           # Favoritos locais e filtragem das leituras marcadas
     recentReadings.ts      # Histórico local limitado às últimas 20 leituras
     readingStorage.ts      # Validação de identificadores e acesso seguro ao armazenamento local
+    integrations.ts        # Dados externos, RSS/Atom e iCalendar
+    integrationSource.ts   # Fonte compartilhada e cobertura dos arquivos gerados no build
     readingActions.ts      # Cópia, download e carregamento das exportações existentes
     dateNavigation.ts      # Consulta por data, feriais e próximos dias
     calendarMonth.ts       # Montagem de calendário mensal

@@ -1,4 +1,5 @@
 import './liturgicalCalendar.test';
+import './calendarResolution.test';
 import './localDate.test';
 import './homeHighlight.test';
 import './dateNavigation.test';
@@ -13,6 +14,7 @@ import './readingMode.test';
 import './weeklyPreparation.test';
 import './favorites.test';
 import './recentReadings.test';
+import './integrations.test';
 import './devotionalStatus.test';
 import './sumarioParser.test';
 import './contentIntegrity.test';
