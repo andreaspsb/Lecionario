@@ -10,6 +10,7 @@ import { analyzeDevotionalSource } from '../../lib/devotionalStatus';
 import ReadingPrintControls from '../../components/ReadingPrintControls.astro';
 import ReadingModeControls from '../../components/ReadingModeControls.astro';
 import FavoriteButton from '../../components/FavoriteButton.astro';
+import RecentReadingTracker from '../../components/RecentReadingTracker.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('leituras');
@@ -96,6 +97,7 @@ const corBadgeClasses: Record<string, string> = {
 ---
 
 <Base title={tituloDisplay}>
+  <RecentReadingTracker slug={entry.id} />
   <ReadingModeControls />
   <nav data-reading-breadcrumb class="reading-screen-only mb-5 text-xs text-gray-500" aria-label="Breadcrumb">
     <ol class="flex flex-wrap items-center gap-1.5">

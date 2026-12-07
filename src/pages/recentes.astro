@@ -1,0 +1,123 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { RECENT_READINGS_LIMIT } from '../lib/recentReadings';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const entries = await getCollection('leituras');
+const items = entries.map((entry) => ({ slug: entry.id, title: entry.data.titulo ?? entry.data.nome ?? 'Leitura', ano: entry.data.ano, estacao: entry.data.estacao }));
+const payload = JSON.stringify(items).replace(/</g, '\\u003c');
+---
+
+<Base title="Leituras recentes" description="Histórico local das últimas leituras acessadas neste navegador">
+  <header class="mb-6">
+    <h1 class="text-3xl font-bold text-gray-100">Leituras recentes</h1>
+    <p class="mt-3 text-sm text-gray-400">Até {RECENT_READINGS_LIMIT} leituras, salvas apenas neste navegador e dispositivo, sem sincronização.</p>
+  </header>
+  <div data-history-toolbar hidden class="history-toolbar border-y border-gray-800 py-4" data-pagefind-ignore>
+    <label class="flex min-h-10 items-center gap-2 text-sm text-gray-300">
+      <input data-history-recording type="checkbox" role="switch" class="accent-teal-500" /> Registrar leituras
+    </label>
+    <button data-history-clear type="button" class="history-button" disabled>Limpar histórico</button>
+  </div>
+  <p data-history-status role="status" tabindex="-1" class="my-4 min-h-5 text-sm text-gray-400"></p>
+  <p data-history-stale hidden class="my-4 text-sm text-amber-200">Algumas leituras do histórico não estão disponíveis nesta versão do site.</p>
+  <section data-history-empty hidden class="border-t border-gray-800 py-8">
+    <h2 class="mb-3 text-lg font-semibold text-gray-200">Nenhuma leitura recente</h2>
+    <a href={`${base}/navegar`} class="text-teal-300 hover:underline">Explorar leituras →</a>
+  </section>
+  <ol data-history-list class="divide-y divide-gray-800"></ol>
+  <noscript><p class="mt-6 text-gray-300">Ative o JavaScript para acessar o histórico salvo neste navegador.</p></noscript>
+
+  <dialog data-history-dialog aria-labelledby="clear-history-title" class="history-dialog rounded-lg border border-gray-700 bg-gray-900 p-6 text-gray-100">
+    <h2 id="clear-history-title" class="text-lg font-semibold">Limpar histórico?</h2>
+    <p class="mt-3 text-sm leading-relaxed text-gray-300">As leituras recentes serão removidas deste navegador. Seus favoritos e a preferência de registro serão mantidos.</p>
+    <p data-history-dialog-error role="alert" class="mt-3 text-sm text-red-300"></p>
+    <div class="mt-5 flex flex-wrap justify-end gap-3">
+      <form method="dialog"><button type="submit" class="history-button" autofocus>Cancelar</button></form>
+      <button data-history-confirm type="button" class="history-button">Limpar histórico</button>
+    </div>
+  </dialog>
+
+  <template data-history-row>
+    <li class="flex items-start gap-4 py-5">
+      <span data-history-position aria-hidden="true" class="w-6 shrink-0 pt-0.5 text-right text-sm tabular-nums text-gray-500"></span>
+      <div class="min-w-0">
+        <h2><a data-history-link class="font-medium text-gray-100 hover:text-teal-300 hover:underline"></a></h2>
+        <p data-history-meta class="mt-2 text-sm text-gray-400"></p>
+      </div>
+    </li>
+  </template>
+  <script type="application/json" data-history-payload set:html={payload} />
+</Base>
+
+<style>
+  .history-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+  .history-toolbar[hidden] { display: none; }
+  .history-button { min-height: 2.5rem; border: 1px solid #6b7280; border-radius: 4px; padding: 0.5rem 0.75rem; font-size: 0.875rem; }
+  .history-button:hover { background: #1f2937; }
+  .history-button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .history-button:focus-visible, [data-history-recording]:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 3px; }
+  .history-dialog { margin: auto; width: min(28rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; }
+  .history-dialog::backdrop { background: #0009; }
+  [data-history-list] a { overflow-wrap: anywhere; }
+</style>
+
+<script>
+  import { getLocalReadingStorage } from '../lib/readingStorage';
+  import { RECENT_READINGS_KEY, RECENT_RECORDING_KEY, loadRecentReadings, setRecentRecording, clearRecentReadings, getRecentEntries } from '../lib/recentReadings';
+
+  interface HistoryEntry { slug: string; title: string; ano: string; estacao: string; }
+  const find = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+  const entries = JSON.parse(find('[data-history-payload]').textContent ?? '[]') as HistoryEntry[];
+  const storage = getLocalReadingStorage();
+  const list = find('[data-history-list]');
+  const status = find('[data-history-status]');
+  const recording = find<HTMLInputElement>('[data-history-recording]');
+  const clear = find<HTMLButtonElement>('[data-history-clear]');
+  const dialog = find<HTMLDialogElement>('[data-history-dialog]');
+  const template = find<HTMLTemplateElement>('[data-history-row]');
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+  const render = (announcement?: string) => {
+    const state = loadRecentReadings(storage);
+    const recent = getRecentEntries(entries, state.slugs);
+    recording.checked = state.enabled;
+    recording.disabled = !state.available;
+    clear.disabled = !state.available || state.slugs.length === 0;
+    find('[data-history-toolbar]').hidden = false;
+    find('[data-history-empty]').hidden = !state.available || recent.length > 0;
+    find('[data-history-stale]').hidden = !state.available || recent.length === state.slugs.length;
+    status.textContent = !state.available
+      ? 'Armazenamento local indisponível. Não foi possível carregar ou registrar leituras neste navegador.'
+      : announcement ?? `${recent.length} ${recent.length === 1 ? 'leitura recente' : 'leituras recentes'}${state.enabled ? '' : ' · Registro pausado'}`;
+    list.replaceChildren();
+    for (const [index, entry] of recent.entries()) {
+      const fragment = template.content.cloneNode(true) as DocumentFragment;
+      const link = fragment.querySelector<HTMLAnchorElement>('[data-history-link]')!;
+      link.href = `${base}/leitura/${entry.slug}`;
+      link.textContent = entry.title;
+      fragment.querySelector('[data-history-position]')!.textContent = String(index + 1);
+      fragment.querySelector('[data-history-meta]')!.textContent = `Ano ${entry.ano} · ${entry.estacao}`;
+      list.append(fragment);
+    }
+  };
+  recording.addEventListener('change', () => {
+    const success = setRecentRecording(storage, recording.checked);
+    render(success ? recording.checked ? 'Registro de leituras ativado.' : 'Registro pausado. O histórico existente foi mantido.' : 'Não foi possível alterar a preferência de registro.');
+  });
+  clear.addEventListener('click', () => { find('[data-history-dialog-error]').textContent = ''; dialog.showModal(); });
+  find('[data-history-confirm]').addEventListener('click', () => {
+    const result = clearRecentReadings(storage);
+    if (!result.saved) { find('[data-history-dialog-error]').textContent = 'Não foi possível limpar o histórico. Verifique o armazenamento do navegador.'; return; }
+    dialog.close();
+    render('Histórico limpo. Seus favoritos foram mantidos.');
+    status.focus();
+  });
+  window.addEventListener('storage', (event) => {
+    if (event.storageArea && event.storageArea !== storage) return;
+    if (event.key === null || event.key === RECENT_READINGS_KEY || event.key === RECENT_RECORDING_KEY) render();
+  });
+  window.addEventListener('pageshow', () => render());
+  render();
+</script>

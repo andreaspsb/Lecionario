@@ -12,6 +12,7 @@ import './readingPrint.test';
 import './readingMode.test';
 import './weeklyPreparation.test';
 import './favorites.test';
+import './recentReadings.test';
 import './devotionalStatus.test';
 import './sumarioParser.test';
 import './contentIntegrity.test';

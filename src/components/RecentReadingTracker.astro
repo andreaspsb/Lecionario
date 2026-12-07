@@ -1,0 +1,19 @@
+---
+interface Props { slug: string; }
+const { slug } = Astro.props;
+---
+
+<span data-recent-reading-slug={slug} hidden></span>
+
+<script>
+  import { getLocalReadingStorage } from '../lib/readingStorage';
+  import { recordRecentReading } from '../lib/recentReadings';
+
+  const slug = document.querySelector<HTMLElement>('[data-recent-reading-slug]')?.dataset.recentReadingSlug;
+  if (slug) {
+    const storage = getLocalReadingStorage();
+    const record = () => recordRecentReading(storage, slug);
+    record();
+    window.addEventListener('pageshow', record);
+  }
+</script>

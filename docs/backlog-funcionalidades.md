@@ -21,21 +21,6 @@ Cuidados:
 - reaproveitar `src/lib/devotionalStatus.ts`;
 - manter a proteção contra sobrescrita de devocionais preenchidos.
 
-### 6. Histórico local de leituras recentes
-
-Registrar as últimas leituras acessadas no navegador.
-
-Possível implementação:
-- `localStorage`;
-- bloco discreto na home ou página `/recentes`;
-- limite pequeno, por exemplo 10 ou 20 leituras.
-
-Valor: melhora a navegação de retorno sem exigir conta, banco ou backend.
-
-Cuidados:
-- não competir com "Hoje" e com a navegação anterior/próximo;
-- respeitar privacidade local.
-
 ### 7. Feeds e integração externa
 
 Oferecer saídas consumíveis por outras ferramentas.
@@ -176,3 +161,4 @@ Estes itens foram sugeridos anteriormente e já fazem parte do projeto:
 - modo leitura/devocional na própria página: texto ampliado entre 18 e 24 px, largura confortável, temas claro/escuro, navegação secundária oculta e exportação/impressão recolhidas, mas acessíveis. Preferências são salvas no navegador, quando disponível, e mantidas entre leituras; a impressão conserva seu layout próprio.
 - preparação semanal em `/preparar`: data de referência calculada no navegador no fuso `America/Sao_Paulo`, leitura da data, sequência quinta–quarta, domingo/festa de referência, status das reflexões, cópia/download Markdown de cada leitura e roteiro resumido com títulos, status e links. Inclui navegação por semanas e próximos domingos/festas da mesma estação e ano, reutilizando a resolução de datas e a ordem de `sumario.md`.
 - favoritos locais: estrela nas páginas de leitura, disponível também no modo leitura, e lista `/favoritos` com busca, filtro por ano e remoção individual. Apenas os identificadores são salvos em `localStorage`, sem login ou sincronização entre dispositivos. A lista segue `sumario.md`, atualiza entre abas e trata dados inválidos e armazenamento indisponível sem anunciar salvamentos que falharam.
+- histórico local em `/recentes`: até 20 leituras distintas, ordenadas pelo acesso mais recente, com reaberturas movendo a leitura para o início. Guarda apenas identificadores, sem horários, em `localStorage`; não registra cópias/exportações em segundo plano. Permite pausar o registro sem apagar a lista e limpar o histórico com confirmação, preservando favoritos e a preferência de registro. Funciona sem login ou backend, atualiza entre abas e trata armazenamento indisponível.

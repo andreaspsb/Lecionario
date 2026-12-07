@@ -1,19 +1,9 @@
+import { isReadingSlug, parseReadingSlugs, getLocalReadingStorage, type LocalReadingStorage } from './readingStorage';
+
 export const FAVORITES_KEY = 'lecionario.favorites.v1';
-export type FavoriteStorage = Pick<Storage, 'getItem' | 'setItem'>;
-
-const VALID_SLUG = /^ano-[abc]\/[a-z0-9-]+\/[a-z0-9-]+$/;
-
-export function parseFavorites(raw: string | null): string[] {
-  try {
-    const values: unknown = JSON.parse(raw ?? 'null');
-    if (!Array.isArray(values)) return [];
-    return [...new Set(values.filter((value): value is string => typeof value === 'string' && VALID_SLUG.test(value)))];
-  } catch { return []; }
-}
-
-export function getFavoritesStorage(): FavoriteStorage | null {
-  try { return window.localStorage; } catch { return null; }
-}
+export type FavoriteStorage = LocalReadingStorage;
+export const parseFavorites = parseReadingSlugs;
+export const getFavoritesStorage = getLocalReadingStorage;
 
 export function loadFavorites(storage: FavoriteStorage | null): { slugs: string[]; available: boolean } {
   if (!storage) return { slugs: [], available: false };
@@ -23,7 +13,7 @@ export function loadFavorites(storage: FavoriteStorage | null): { slugs: string[
 
 export function setFavorite(storage: FavoriteStorage | null, slug: string, marked: boolean): { slugs: string[]; saved: boolean } {
   const current = loadFavorites(storage);
-  if (!storage || !current.available || !VALID_SLUG.test(slug)) return { slugs: current.slugs, saved: false };
+  if (!storage || !current.available || !isReadingSlug(slug)) return { slugs: current.slugs, saved: false };
   const slugs = marked ? [...new Set([...current.slugs, slug])] : current.slugs.filter((item) => item !== slug);
   try {
     storage.setItem(FAVORITES_KEY, JSON.stringify(slugs));

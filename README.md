@@ -21,6 +21,7 @@ Site estático com as leituras do **Lecionário Comum Revisado** (*Revised Commo
 - **Impressão e boletim** — imprimir referências e/ou reflexão, com destaque opcional da reflexão e layout limpo para papel ou PDF
 - **Modo leitura/devocional** — texto ampliado, temas claro/escuro e menos distrações, com preferências locais mantidas entre leituras
 - **Favoritos** — marcar leituras e consultar `/favoritos`, com busca e filtro por ano; salvos apenas no navegador, sem conta ou sincronização
+- **Leituras recentes** — `/recentes` mostra as últimas 20 leituras distintas deste navegador, com opção de pausar o registro e limpar o histórico sem alterar favoritos
 - **Devocionais** — relatório interno em `/devocionais` com status das reflexões e filtros por ano, estação e preenchimento
 - **Tema dark** com cores litúrgicas por estação (roxo, branco, vermelho, verde)
 - **Deploy automático** para GitHub Pages via GitHub Actions
@@ -64,6 +65,7 @@ src/                     # Interface web (Astro + Tailwind)
     semana.astro         # Semana litúrgica atual (quinta a quarta)
     preparar.astro       # Preparação semanal por data, exportação e status das reflexões
     favoritos.astro      # Leituras marcadas neste navegador, com busca e filtro por ano
+    recentes.astro       # Histórico local, pausa de registro e limpeza com confirmação
     devocionais.astro    # Relatório interno de reflexões/devocionais
     estacao.astro        # Sequência da estação litúrgica atual
     navegar.astro        # Índice por ano/estação com filtros
@@ -75,6 +77,8 @@ src/                     # Interface web (Astro + Tailwind)
     liturgicalWeek.ts      # Montagem da semana litúrgica quinta–quarta
     weeklyPreparation.ts   # Preparação semanal e roteiro resumido
     favorites.ts           # Favoritos locais e filtragem das leituras marcadas
+    recentReadings.ts      # Histórico local limitado às últimas 20 leituras
+    readingStorage.ts      # Validação de identificadores e acesso seguro ao armazenamento local
     readingActions.ts      # Cópia, download e carregamento das exportações existentes
     dateNavigation.ts      # Consulta por data, feriais e próximos dias
     calendarMonth.ts       # Montagem de calendário mensal
@@ -131,7 +135,7 @@ npm.cmd run validate
 
 `npm.cmd run validate` executa testes e typecheck da raiz, testes e typecheck de `scripts/`, build Astro e indexação Pagefind.
 
-`npm.cmd test` na raiz valida regras de calendário litúrgico, navegação por data com resolução ferial pelo `sumario.md`, calendário mensal, calendário anual, semana litúrgica quinta–quarta, preparação semanal, estação atual, status de devocionais, exportação de leituras, seleção de seções para impressão, preferências do modo leitura, favoritos locais (incluindo armazenamento indisponível, dados inválidos e filtros), filtros do índice, parsing do `sumario.md` e integridade dos 1097 arquivos de leitura. O teste em `scripts/` valida a proteção contra sobrescrita de devocionais preenchidos.
+`npm.cmd test` na raiz valida regras de calendário litúrgico, navegação por data com resolução ferial pelo `sumario.md`, calendário mensal, calendário anual, semana litúrgica quinta–quarta, preparação semanal, estação atual, status de devocionais, exportação de leituras, seleção de seções para impressão, preferências do modo leitura, favoritos locais (incluindo armazenamento indisponível, dados inválidos e filtros), histórico recente (limite, ordem, pausa e limpeza sem afetar favoritos), filtros do índice, parsing do `sumario.md` e integridade dos 1097 arquivos de leitura. O teste em `scripts/` valida a proteção contra sobrescrita de devocionais preenchidos.
 
 O build gera o site estático em `dist/` e indexa as páginas com Pagefind. Em 2026-06-30, a validação local gerou 1104 páginas HTML e indexou 1097 páginas de leituras.
 
