@@ -1,0 +1,225 @@
+---
+import { getCollection } from 'astro:content';
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+import { parseSumarioLinks } from '../lib/sumarioParser';
+import { analyzeDevotionalSource } from '../lib/devotionalStatus';
+import type { PreparationEntry } from '../lib/weeklyPreparation';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const entries = await getCollection('leituras');
+const links = parseSumarioLinks();
+const root = process.env.INIT_CWD
+  ?? (path.basename(process.cwd()) === 'dist' ? path.dirname(process.cwd()) : process.cwd());
+const items: PreparationEntry[] = entries.map((entry) => {
+  const { ano, estacao, tipo } = entry.data;
+  const title = entry.data.titulo ?? entry.data.nome ?? 'Leitura';
+  const markdown = fs.readFileSync(path.resolve(root, `${entry.id}.md`), 'utf-8');
+  const source = { slug: entry.id, title, ano, estacao, tipo, markdown };
+  return { slug: entry.id, title, ano, estacao, tipo, status: analyzeDevotionalSource(source).status };
+});
+const payload = JSON.stringify({ entries: items, links }).replace(/</g, '\\u003c');
+---
+
+<Base title="Preparação semanal" description="Leituras e reflexões para a preparação semanal de culto e estudo">
+  <header class="mb-6">
+    <h1 class="text-3xl font-bold text-gray-100">Preparação semanal</h1>
+  </header>
+
+  <form data-preparation-form class="flex flex-wrap items-end gap-3 border-y border-gray-800 py-4" data-pagefind-ignore>
+    <label class="min-w-0 flex-1 sm:flex-none">
+      <span class="mb-2 block text-sm font-medium text-gray-300">Data de referência</span>
+      <input data-preparation-date type="date" required class="w-full min-w-0 rounded-md border border-gray-700 bg-gray-950 px-3 py-2 text-gray-100" />
+    </label>
+    <button type="submit" class="prep-button">Atualizar</button>
+    <button type="button" data-preparation-today class="prep-button">Hoje</button>
+  </form>
+
+  <p data-preparation-message role="status" class="my-4 min-h-5 text-sm text-gray-400"></p>
+  <noscript><p class="my-6 text-gray-300">Ative o JavaScript para consultar a preparação por data. As leituras continuam disponíveis em <a class="underline" href={`${base}/navegar`}>Navegar</a>.</p></noscript>
+
+  <section data-preparation-current hidden class="mb-8 border-b border-gray-800 pb-6">
+    <h2 data-preparation-current-label class="mb-2 text-sm text-gray-400">Leitura da data</h2>
+    <a data-preparation-current-link class="text-lg font-semibold text-teal-300 hover:underline"></a>
+    <p data-preparation-current-status class="mt-2 text-sm text-gray-400"></p>
+  </section>
+
+  <div data-preparation-results hidden>
+    <section aria-labelledby="preparation-title" class="mb-10">
+      <p data-preparation-season class="mb-2 text-sm text-gray-400"></p>
+      <h2 id="preparation-title" data-preparation-title class="text-xl font-semibold text-gray-100"></h2>
+      <div class="my-4 flex flex-wrap items-center justify-between gap-3" data-pagefind-ignore>
+        <nav aria-label="Escolher semana" class="flex flex-wrap gap-2">
+          <button type="button" data-preparation-previous class="prep-button">← Semana anterior</button>
+          <button type="button" data-preparation-next class="prep-button">Próxima semana →</button>
+        </nav>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-preparation-copy class="prep-button">Copiar roteiro</button>
+          <button type="button" data-preparation-download class="prep-button">Baixar roteiro .md</button>
+        </div>
+      </div>
+      <ul data-preparation-days class="border-t border-gray-800"></ul>
+    </section>
+
+    <section aria-labelledby="preparation-upcoming-title">
+      <h2 id="preparation-upcoming-title" class="mb-4 text-lg font-semibold text-gray-100">Próximos domingos e festas da estação</h2>
+      <ul data-preparation-upcoming class="divide-y divide-gray-800"></ul>
+      <p data-preparation-upcoming-empty hidden class="text-sm text-gray-400">Não há outros domingos ou festas nesta estação e ano.</p>
+    </section>
+  </div>
+
+  <template data-preparation-row>
+    <li class="prep-row border-b border-gray-800 py-4">
+      <div class="min-w-0">
+        <p data-row-position class="mb-1 text-xs font-semibold text-teal-400"></p>
+        <h3><a data-row-link class="font-medium text-gray-100 hover:text-teal-300 hover:underline"></a></h3>
+      </div>
+      <span data-row-status class="text-sm text-gray-400"></span>
+      <div class="flex flex-wrap gap-2" data-pagefind-ignore>
+        <button type="button" data-row-copy class="prep-button">Copiar</button>
+        <button type="button" data-row-download class="prep-button">Baixar .md</button>
+      </div>
+    </li>
+  </template>
+  <script type="application/json" data-preparation-payload set:html={payload} />
+</Base>
+
+<style>
+  .prep-button { border: 1px solid #4b5563; border-radius: 4px; padding: 0.5rem 0.75rem; color: #e5e7eb; font-size: 0.875rem; min-height: 2.5rem; }
+  .prep-button:hover { background: #1f2937; }
+  .prep-button:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 3px; }
+  .prep-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem 1.5rem; overflow-wrap: anywhere; }
+  .prep-row > div:last-child { grid-column: 1 / -1; }
+  @media (min-width: 768px) {
+    .prep-row { grid-template-columns: minmax(0, 1fr) 12rem auto; align-items: center; }
+    .prep-row > div:last-child { grid-column: auto; }
+  }
+</style>
+
+<script>
+  import { buildWeeklyPreparation, buildPreparationSummary, preparationStatusLabels, type PreparationEntry, type WeeklyPreparation } from '../lib/weeklyPreparation';
+  import { parseDateInput, type SumarioLinkLike } from '../lib/dateNavigationCore';
+  import { getTodayInAppTimeZone, toIsoDate } from '../lib/localDate';
+  import { formatarData, nomeEstacao } from '../lib/liturgicalCalendar';
+  import { copyReadingText, downloadReadingText, fetchReadingExport } from '../lib/readingActions';
+
+  const find = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+  const payload = JSON.parse(find('[data-preparation-payload]').textContent ?? '{}') as { entries: PreparationEntry[]; links: SumarioLinkLike[] };
+  const input = find<HTMLInputElement>('[data-preparation-date]');
+  const message = find('[data-preparation-message]');
+  const result = find('[data-preparation-results]');
+  const current = find('[data-preparation-current]');
+  const rows = find('[data-preparation-days]');
+  const template = find<HTMLTemplateElement>('[data-preparation-row]');
+  const upcoming = find('[data-preparation-upcoming]');
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  let plan: WeeklyPreparation | null = null;
+  const exports = new Map<string, Awaited<ReturnType<typeof fetchReadingExport>>>();
+  const loadExport = async (slug: string) => {
+    const cached = exports.get(slug);
+    if (cached) return cached;
+    const data = await fetchReadingExport(`${base}/leitura/${slug}/`);
+    exports.set(slug, data);
+    return data;
+  };
+
+  const runAction = async (action: () => void | Promise<void>, success: string) => {
+    try { await action(); message.textContent = success; }
+    catch { message.textContent = 'Não foi possível concluir a ação. Abra a leitura para acessar as opções de exportação.'; }
+  };
+  const render = (updateUrl = false) => {
+    const date = parseDateInput(input.value);
+    result.hidden = true;
+    current.hidden = true;
+    plan = null;
+    message.textContent = '';
+    if (!date) { message.textContent = 'Informe uma data válida.'; return; }
+    if (updateUrl) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('data', input.value);
+      window.history.replaceState({}, '', url);
+    }
+    plan = buildWeeklyPreparation(payload.entries, payload.links, date);
+    if (plan.current && plan.reading) {
+      current.hidden = false;
+      const isToday = input.value === toIsoDate(getTodayInAppTimeZone());
+      find('[data-preparation-current-label]').textContent = `${isToday ? 'Leitura de hoje' : 'Leitura da data'} · ${formatarData(date)}`;
+      const link = find<HTMLAnchorElement>('[data-preparation-current-link]');
+      link.href = `${base}/leitura/${plan.current.slug}`;
+      link.textContent = plan.current.title;
+      find('[data-preparation-current-status]').textContent = [
+        preparationStatusLabels[plan.current.status],
+        plan.reading.label === 'Domingo mais recente' ? `Domingo mais recente: ${formatarData(plan.reading.sourceDate)}` : '',
+      ].filter(Boolean).join(' · ');
+    }
+    if (!plan.week) { message.textContent = 'Não foi possível identificar a sequência semanal para esta data.'; return; }
+    result.hidden = false;
+    find('[data-preparation-title]').textContent = `Semana de ${plan.week.anchor.title}`;
+    find('[data-preparation-season]').textContent = `Ano ${plan.week.ano} · ${nomeEstacao(plan.week.seasonKey)} · Quinta a quarta`;
+    rows.replaceChildren();
+    for (const day of plan.week.days) {
+      const fragment = template.content.cloneNode(true) as DocumentFragment;
+      const entry = day.entry;
+      fragment.querySelector('[data-row-position]')!.textContent = [
+        day.position === 'anchor' ? 'Domingo / festa de referência' : day.position === 'before' ? 'Antes do domingo' : 'Após o domingo',
+        entry.slug === plan.current?.slug ? 'Leitura da data' : '',
+      ].filter(Boolean).join(' · ');
+      const link = fragment.querySelector<HTMLAnchorElement>('[data-row-link]')!;
+      link.href = `${base}/leitura/${entry.slug}`;
+      link.textContent = entry.title;
+      fragment.querySelector('[data-row-status]')!.textContent = preparationStatusLabels[entry.status];
+      const copy = fragment.querySelector<HTMLButtonElement>('[data-row-copy]')!;
+      const download = fragment.querySelector<HTMLButtonElement>('[data-row-download]')!;
+      copy.setAttribute('aria-label', `Copiar ${entry.title}`);
+      download.setAttribute('aria-label', `Baixar Markdown: ${entry.title}`);
+      const exportReading = async (downloadFile: boolean) => {
+        copy.disabled = true;
+        download.disabled = true;
+        message.textContent = 'Carregando leitura…';
+        try {
+          await runAction(async () => {
+            const data = await loadExport(entry.slug);
+            if (downloadFile) downloadReadingText(data.markdown, `${data.filenameBase}.md`, 'text/markdown;charset=utf-8');
+            else await copyReadingText(data.markdown);
+          }, downloadFile ? 'Arquivo Markdown gerado.' : 'Leitura copiada.');
+        } finally { copy.disabled = false; download.disabled = false; }
+      };
+      copy.addEventListener('click', () => exportReading(false));
+      download.addEventListener('click', () => exportReading(true));
+      rows.append(fragment);
+    }
+    upcoming.replaceChildren();
+    for (const entry of plan.upcoming) {
+      const item = document.createElement('li');
+      item.className = 'py-3';
+      const link = document.createElement('a');
+      link.href = `${base}/leitura/${entry.slug}`;
+      link.className = 'text-sm text-teal-300 hover:underline';
+      link.textContent = entry.title;
+      item.append(link);
+      upcoming.append(item);
+    }
+    find('[data-preparation-upcoming-empty]').hidden = plan.upcoming.length > 0;
+  };
+
+  input.value = new URLSearchParams(window.location.search).get('data') ?? toIsoDate(getTodayInAppTimeZone());
+  render();
+  find('[data-preparation-form]').addEventListener('submit', (event) => { event.preventDefault(); render(true); });
+  find('[data-preparation-today]').addEventListener('click', () => { input.value = toIsoDate(getTodayInAppTimeZone()); render(true); });
+  const shiftWeek = (offset: number) => {
+    const date = parseDateInput(input.value);
+    if (!date) return;
+    date.setDate(date.getDate() + offset);
+    input.value = toIsoDate(date);
+    render(true);
+  };
+  find('[data-preparation-previous]').addEventListener('click', () => shiftWeek(-7));
+  find('[data-preparation-next]').addEventListener('click', () => shiftWeek(7));
+  find('[data-preparation-copy]').addEventListener('click', () => {
+    if (plan?.week) runAction(() => copyReadingText(buildPreparationSummary(plan!, `${window.location.origin}${base}`)), 'Roteiro semanal copiado.');
+  });
+  find('[data-preparation-download]').addEventListener('click', () => {
+    if (plan?.week) runAction(() => downloadReadingText(buildPreparationSummary(plan!, `${window.location.origin}${base}`), `roteiro-${input.value}.md`, 'text/markdown;charset=utf-8'), 'Roteiro Markdown gerado.');
+  });
+</script>

@@ -21,27 +21,6 @@ Cuidados:
 - reaproveitar `src/lib/devotionalStatus.ts`;
 - manter a proteção contra sobrescrita de devocionais preenchidos.
 
-### 4. Lista de preparação semanal
-
-Criar uma página ou bloco voltado para preparação de culto/estudo da semana litúrgica.
-
-Possível rota:
-- `/preparar` ou bloco adicional em `/semana`.
-
-Conteúdo possível:
-- leitura de hoje;
-- domingo/festa de referência;
-- sequência quinta-quarta;
-- links rápidos para copiar/exportar;
-- status da reflexão;
-- próximos domingos/festas da estação.
-
-Valor: junta funcionalidades já existentes em um fluxo de trabalho pastoral mais direto.
-
-Cuidados:
-- evitar criar uma segunda implementação de semana litúrgica;
-- usar `src/lib/liturgicalWeek.ts`, `src/lib/dateNavigation.ts` e `src/lib/readingExport.ts`.
-
 ### 5. Favoritos ou leituras marcadas
 
 Permitir marcar leituras localmente no navegador.
@@ -211,3 +190,4 @@ Estes itens foram sugeridos anteriormente e já fazem parte do projeto:
 - proteção de devocionais preenchidos contra sobrescrita nos geradores.
 - modo de impressão e boletim nas páginas de leitura: seleção de referências e reflexão, destaque opcional da reflexão e layout de impressão sem navegação, com título, identificação litúrgica e fonte.
 - modo leitura/devocional na própria página: texto ampliado entre 18 e 24 px, largura confortável, temas claro/escuro, navegação secundária oculta e exportação/impressão recolhidas, mas acessíveis. Preferências são salvas no navegador, quando disponível, e mantidas entre leituras; a impressão conserva seu layout próprio.
+- preparação semanal em `/preparar`: data de referência calculada no navegador no fuso `America/Sao_Paulo`, leitura da data, sequência quinta–quarta, domingo/festa de referência, status das reflexões, cópia/download Markdown de cada leitura e roteiro resumido com títulos, status e links. Inclui navegação por semanas e próximos domingos/festas da mesma estação e ano, reutilizando a resolução de datas e a ordem de `sumario.md`.

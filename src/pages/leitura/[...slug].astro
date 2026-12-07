@@ -239,6 +239,7 @@ const corBadgeClasses: Record<string, string> = {
 </Base>
 
 <script>
+  import { copyReadingText as copyText, downloadReadingText as downloadText } from '../../lib/readingActions';
   interface ReadingExportPayload {
     filenameBase: string;
     markdown: string;
@@ -256,35 +257,6 @@ const corBadgeClasses: Record<string, string> = {
     if (statusElement) {
       statusElement.textContent = message;
     }
-  };
-
-  const copyText = async (text: string) => {
-    if (navigator.clipboard) {
-      await navigator.clipboard.writeText(text);
-      return;
-    }
-
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.setAttribute('readonly', '');
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    textarea.select();
-    document.execCommand('copy');
-    textarea.remove();
-  };
-
-  const downloadText = (content: string, filename: string, type: string) => {
-    const blob = new Blob([content], { type });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement('a');
-    anchor.href = url;
-    anchor.download = filename;
-    document.body.appendChild(anchor);
-    anchor.click();
-    anchor.remove();
-    URL.revokeObjectURL(url);
   };
 
   document.querySelectorAll('[data-export-action]').forEach((button) => {

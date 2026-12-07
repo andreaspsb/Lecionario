@@ -8,6 +8,7 @@ const links = [
   { href: `${base}/calendario`, label: 'Calendário' },
   { href: `${base}/calendario-anual`, label: 'Ano' },
   { href: `${base}/semana`, label: 'Semana' },
+  { href: `${base}/preparar`, label: 'Preparar' },
   { href: `${base}/estacao`, label: 'Estação' },
   { href: `${base}/navegar`, label: 'Navegar' },
   { href: `${base}/buscar`, label: 'Buscar' },
@@ -19,12 +20,12 @@ const links = [
     <a href={base} class="font-semibold text-gray-100 hover:text-white transition-colors shrink-0">
       ✦ Lecionário
     </a>
-    <ul class="flex w-full max-w-full gap-1 overflow-x-auto pb-1 sm:w-auto sm:overflow-visible sm:pb-0">
+    <ul class="flex w-full min-w-0 max-w-full gap-1 overflow-x-auto pb-1 sm:w-auto sm:pb-0">
       {links.map(({ href, label }) => (
         <li class="shrink-0">
           <a
             href={href}
-            class={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+            class={`block px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
               pathname === href
                 ? 'bg-gray-800 text-white'
                 : 'text-gray-400 hover:text-gray-100 hover:bg-gray-800/50'

@@ -13,6 +13,7 @@ Site estático com as leituras do **Lecionário Comum Revisado** (*Revised Commo
 - **Calendário** — visualização mensal com a leitura resolvida para cada dia
 - **Calendário anual** — visão do ano litúrgico A/B/C com domingos e festas por estação
 - **Semana litúrgica** — visualização quinta–quarta da semana vinculada ao domingo de referência
+- **Preparação semanal** — `/preparar` reúne leituras por data, status das reflexões, cópia/download das leituras, roteiro semanal resumido e próximos domingos/festas da estação
 - **Estação atual** — sequência da estação litúrgica com recentes, próximos dias e próximos domingos/festas
 - **Navegar** — índice completo por ano e estação, com filtros por ano, estação e tipo
 - **Buscar** — busca full-text em todos os 1097 arquivos de leituras (Pagefind)
@@ -60,6 +61,7 @@ src/                     # Interface web (Astro + Tailwind)
     calendario.astro     # Calendário mensal de leituras
     calendario-anual.astro # Domingos e festas do ano litúrgico
     semana.astro         # Semana litúrgica atual (quinta a quarta)
+    preparar.astro       # Preparação semanal por data, exportação e status das reflexões
     devocionais.astro    # Relatório interno de reflexões/devocionais
     estacao.astro        # Sequência da estação litúrgica atual
     navegar.astro        # Índice por ano/estação com filtros
@@ -69,6 +71,8 @@ src/                     # Interface web (Astro + Tailwind)
     liturgicalCalendar.ts  # Cálculo de Páscoa, ano litúrgico, dia atual
     annualCalendar.ts      # Calendário anual por domingos/festas e estação
     liturgicalWeek.ts      # Montagem da semana litúrgica quinta–quarta
+    weeklyPreparation.ts   # Preparação semanal e roteiro resumido
+    readingActions.ts      # Cópia, download e carregamento das exportações existentes
     dateNavigation.ts      # Consulta por data, feriais e próximos dias
     calendarMonth.ts       # Montagem de calendário mensal
     currentSeason.ts       # Recorte da estação litúrgica atual

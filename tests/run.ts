@@ -10,6 +10,7 @@ import './currentSeason.test';
 import './readingExport.test';
 import './readingPrint.test';
 import './readingMode.test';
+import './weeklyPreparation.test';
 import './devotionalStatus.test';
 import './sumarioParser.test';
 import './contentIntegrity.test';
