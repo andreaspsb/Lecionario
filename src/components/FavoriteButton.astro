@@ -1,0 +1,50 @@
+---
+interface Props { slug: string; }
+const { slug } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div data-favorite-controls data-pagefind-ignore class="favorite-controls reading-screen-only">
+  <button data-favorite-toggle data-favorite-slug={slug} type="button" aria-pressed="false" aria-label="Adicionar aos favoritos" title="Adicionar aos favoritos" disabled class="favorite-toggle">
+    <span data-favorite-icon aria-hidden="true">☆</span>
+  </button>
+  <a href={`${base}/favoritos`} class="favorite-list-link">Ver favoritos</a>
+  <p data-favorite-status role="status" class="favorite-status"></p>
+</div>
+
+<script>
+  import { FAVORITES_KEY, getFavoritesStorage, loadFavorites, setFavorite } from '../lib/favorites';
+
+  const button = document.querySelector<HTMLButtonElement>('[data-favorite-toggle]');
+  const icon = document.querySelector('[data-favorite-icon]');
+  const message = document.querySelector<HTMLElement>('[data-favorite-status]');
+  if (button && icon && message) {
+    const slug = button.dataset.favoriteSlug!;
+    const storage = getFavoritesStorage();
+    const refresh = () => {
+      const state = loadFavorites(storage);
+      const marked = state.slugs.includes(slug);
+      button.disabled = !state.available;
+      button.setAttribute('aria-pressed', String(marked));
+      const label = marked ? 'Remover dos favoritos' : 'Adicionar aos favoritos';
+      button.setAttribute('aria-label', label);
+      button.title = label;
+      icon.textContent = marked ? '★' : '☆';
+      if (!state.available) message.textContent = 'Armazenamento local indisponível. Favoritos não podem ser salvos neste navegador.';
+    };
+    button.addEventListener('click', () => {
+      const marked = loadFavorites(storage).slugs.includes(slug);
+      const result = setFavorite(storage, slug, !marked);
+      refresh();
+      message.textContent = result.saved
+        ? marked ? 'Leitura removida dos favoritos.' : 'Leitura salva nos favoritos deste navegador.'
+        : 'Não foi possível salvar a alteração nos favoritos. Verifique o armazenamento do navegador.';
+    });
+    window.addEventListener('storage', (event) => {
+      if (event.storageArea && event.storageArea !== storage) return;
+      if (event.key === FAVORITES_KEY || event.key === null) { message.textContent = ''; refresh(); }
+    });
+    window.addEventListener('pageshow', refresh);
+    refresh();
+  }
+</script>

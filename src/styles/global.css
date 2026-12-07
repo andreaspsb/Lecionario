@@ -5,6 +5,15 @@
 
 [data-reading-print-source] { display: none; }
 
+.favorite-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: 1rem; font-size: 0.875rem; }
+.favorite-toggle { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: 0 0 2.75rem; border: 1px solid #6b7280; border-radius: 4px; font-size: 1.75rem; line-height: 1; }
+.favorite-toggle[aria-pressed="true"] { color: #facc15; }
+.favorite-toggle:focus-visible, .favorite-list-link:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 3px; }
+.favorite-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
+.favorite-list-link { text-decoration: underline; text-underline-offset: 3px; }
+.favorite-status { width: 100%; margin: 0; font-size: 0.8125rem; }
+.favorite-status:empty { display: none; }
+
 .reading-mode-toolbar {
   display: flex;
   flex-wrap: wrap;

@@ -21,22 +21,6 @@ Cuidados:
 - reaproveitar `src/lib/devotionalStatus.ts`;
 - manter a proteção contra sobrescrita de devocionais preenchidos.
 
-### 5. Favoritos ou leituras marcadas
-
-Permitir marcar leituras localmente no navegador.
-
-Possível implementação:
-- `localStorage`;
-- botão de favorito na página de leitura;
-- página `/favoritos` ou seção em `/navegar`;
-- sem login e sem backend.
-
-Valor: útil para preparação, estudo e retomada de leituras importantes.
-
-Cuidados:
-- deixar claro que é armazenamento local do dispositivo;
-- manter a aplicação estática e compatível com GitHub Pages.
-
 ### 6. Histórico local de leituras recentes
 
 Registrar as últimas leituras acessadas no navegador.
@@ -191,3 +175,4 @@ Estes itens foram sugeridos anteriormente e já fazem parte do projeto:
 - modo de impressão e boletim nas páginas de leitura: seleção de referências e reflexão, destaque opcional da reflexão e layout de impressão sem navegação, com título, identificação litúrgica e fonte.
 - modo leitura/devocional na própria página: texto ampliado entre 18 e 24 px, largura confortável, temas claro/escuro, navegação secundária oculta e exportação/impressão recolhidas, mas acessíveis. Preferências são salvas no navegador, quando disponível, e mantidas entre leituras; a impressão conserva seu layout próprio.
 - preparação semanal em `/preparar`: data de referência calculada no navegador no fuso `America/Sao_Paulo`, leitura da data, sequência quinta–quarta, domingo/festa de referência, status das reflexões, cópia/download Markdown de cada leitura e roteiro resumido com títulos, status e links. Inclui navegação por semanas e próximos domingos/festas da mesma estação e ano, reutilizando a resolução de datas e a ordem de `sumario.md`.
+- favoritos locais: estrela nas páginas de leitura, disponível também no modo leitura, e lista `/favoritos` com busca, filtro por ano e remoção individual. Apenas os identificadores são salvos em `localStorage`, sem login ou sincronização entre dispositivos. A lista segue `sumario.md`, atualiza entre abas e trata dados inválidos e armazenamento indisponível sem anunciar salvamentos que falharam.

@@ -1,0 +1,120 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { parseSumarioLinks } from '../lib/sumarioParser';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const entries = await getCollection('leituras');
+const bySlug = new Map(entries.map((entry) => [entry.id, entry]));
+const items = parseSumarioLinks().flatMap((link) => {
+  const entry = bySlug.get(link.slug);
+  return entry ? [{ slug: entry.id, title: entry.data.titulo ?? entry.data.nome ?? link.nome, ano: entry.data.ano, estacao: entry.data.estacao }] : [];
+});
+const payload = JSON.stringify(items).replace(/</g, '\\u003c');
+---
+
+<Base title="Favoritos" description="Leituras marcadas neste navegador">
+  <header class="mb-6">
+    <h1 class="text-3xl font-bold text-gray-100">Favoritos</h1>
+    <p class="mt-3 text-sm text-gray-400">Salvos apenas neste navegador e dispositivo, sem sincronização.</p>
+  </header>
+  <div data-favorites-filters hidden class="favorites-filters border-y border-gray-800 py-4" data-pagefind-ignore>
+    <label class="min-w-0 flex-1">
+      <span class="mb-2 block text-sm text-gray-300">Buscar nos favoritos</span>
+      <input data-favorites-query type="search" class="w-full rounded-md border border-gray-700 bg-gray-950 px-3 py-2 text-gray-100" />
+    </label>
+    <label>
+      <span class="mb-2 block text-sm text-gray-300">Ano</span>
+      <select data-favorites-year class="w-full rounded-md border border-gray-700 bg-gray-950 px-3 py-2 text-gray-100">
+        <option value="all">Todos</option>
+        <option value="A">Ano A</option>
+        <option value="B">Ano B</option>
+        <option value="C">Ano C</option>
+      </select>
+    </label>
+  </div>
+  <p data-favorites-status role="status" tabindex="-1" class="my-4 min-h-5 text-sm text-gray-400"></p>
+  <p data-favorites-stale hidden class="my-4 text-sm text-amber-200">Algumas leituras marcadas não estão disponíveis nesta versão do site.</p>
+  <section data-favorites-empty hidden class="border-t border-gray-800 py-8">
+    <h2 class="mb-3 text-lg font-semibold text-gray-200">Nenhuma leitura marcada</h2>
+    <a href={`${base}/navegar`} class="text-teal-300 hover:underline">Explorar leituras →</a>
+  </section>
+  <p data-favorites-no-results hidden class="my-6 text-sm text-gray-400">Nenhum favorito corresponde aos filtros.</p>
+  <ul data-favorites-list class="divide-y divide-gray-800"></ul>
+  <noscript><p class="mt-6 text-gray-300">Ative o JavaScript para acessar os favoritos salvos neste navegador.</p></noscript>
+  <template data-favorites-row>
+    <li class="flex flex-wrap items-center justify-between gap-3 py-5">
+      <div class="min-w-0 flex-1 basis-56">
+        <h2><a data-favorite-link class="font-medium text-gray-100 hover:text-teal-300 hover:underline"></a></h2>
+        <p data-favorite-meta class="mt-2 text-sm text-gray-400"></p>
+      </div>
+      <button data-favorite-remove type="button" class="rounded-md border border-gray-700 px-3 py-2 text-sm text-gray-200 hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-teal-400">Remover</button>
+    </li>
+  </template>
+  <script type="application/json" data-favorites-payload set:html={payload} />
+</Base>
+
+<style>
+  .favorites-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
+  .favorites-filters[hidden] { display: none; }
+  [data-favorites-list] a { overflow-wrap: anywhere; }
+</style>
+
+<script>
+  import { FAVORITES_KEY, getFavoritesStorage, loadFavorites, setFavorite, filterFavoriteEntries } from '../lib/favorites';
+
+  interface FavoriteEntry { slug: string; title: string; ano: string; estacao: string; }
+  const find = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+  const entries = JSON.parse(find('[data-favorites-payload]').textContent ?? '[]') as FavoriteEntry[];
+  const storage = getFavoritesStorage();
+  const list = find('[data-favorites-list]');
+  const status = find('[data-favorites-status]');
+  const query = find<HTMLInputElement>('[data-favorites-query]');
+  const year = find<HTMLSelectElement>('[data-favorites-year]');
+  const template = find<HTMLTemplateElement>('[data-favorites-row]');
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+  const render = (announcement?: string) => {
+    const state = loadFavorites(storage);
+    const all = filterFavoriteEntries(entries, state.slugs);
+    const filtered = filterFavoriteEntries(entries, state.slugs, { ano: year.value, query: query.value });
+    list.replaceChildren();
+    find('[data-favorites-filters]').hidden = !state.available || all.length === 0;
+    find('[data-favorites-empty]').hidden = !state.available || all.length > 0;
+    find('[data-favorites-no-results]').hidden = !state.available || all.length === 0 || filtered.length > 0;
+    find('[data-favorites-stale]').hidden = !state.available || all.length === state.slugs.length;
+    status.textContent = !state.available
+      ? 'Armazenamento local indisponível. Não foi possível carregar os favoritos deste navegador.'
+      : announcement ?? `${filtered.length} de ${all.length} ${all.length === 1 ? 'leitura marcada' : 'leituras marcadas'}`;
+    for (const entry of filtered) {
+      const fragment = template.content.cloneNode(true) as DocumentFragment;
+      const link = fragment.querySelector<HTMLAnchorElement>('[data-favorite-link]')!;
+      link.href = `${base}/leitura/${entry.slug}`;
+      link.textContent = entry.title;
+      fragment.querySelector('[data-favorite-meta]')!.textContent = `Ano ${entry.ano} · ${entry.estacao}`;
+      const remove = fragment.querySelector<HTMLButtonElement>('[data-favorite-remove]')!;
+      remove.setAttribute('aria-label', `Remover dos favoritos: ${entry.title}`);
+      remove.addEventListener('click', () => {
+        const previousButtons = [...list.querySelectorAll<HTMLButtonElement>('[data-favorite-remove]')];
+        const index = previousButtons.indexOf(remove);
+        const result = setFavorite(storage, entry.slug, false);
+        render(result.saved ? 'Leitura removida dos favoritos.' : 'Não foi possível remover o favorito. Verifique o armazenamento do navegador.');
+        const buttons = [...list.querySelectorAll<HTMLButtonElement>('[data-favorite-remove]')];
+        const next = buttons[Math.min(index, buttons.length - 1)];
+        if (next) next.focus();
+        else if (!find('[data-favorites-filters]').hidden) query.focus();
+        else if (!find('[data-favorites-empty]').hidden) find<HTMLAnchorElement>('[data-favorites-empty] a').focus();
+        else status.focus();
+      });
+      list.append(fragment);
+    }
+  };
+  query.addEventListener('input', () => render());
+  year.addEventListener('change', () => render());
+  window.addEventListener('storage', (event) => {
+    if (event.storageArea && event.storageArea !== storage) return;
+    if (event.key === FAVORITES_KEY || event.key === null) render();
+  });
+  window.addEventListener('pageshow', () => render());
+  render();
+</script>
