@@ -6,6 +6,8 @@ import Base from '../../layouts/Base.astro';
 import { nomeEstacao, corLiturgica } from '../../lib/liturgicalCalendar';
 import { parseSumarioLinks, type SumarioLink } from '../../lib/sumarioParser';
 import { buildReadingExport } from '../../lib/readingExport';
+import { analyzeDevotionalSource } from '../../lib/devotionalStatus';
+import ReadingPrintControls from '../../components/ReadingPrintControls.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('leituras');
@@ -69,6 +71,9 @@ const exportData = buildReadingExport({
   slug: entry.id,
 });
 const exportJson = JSON.stringify(exportData).replace(/</g, '\\u003c');
+const hasReflection = analyzeDevotionalSource({
+  slug: entry.id, title: tituloDisplay, ano, estacao, tipo, markdown: sourceMarkdown,
+}).status === 'filled';
 
 const corHeaderClasses: Record<string, string> = {
   purple: 'from-purple-950/50 to-transparent border-purple-800/40',
@@ -89,7 +94,7 @@ const corBadgeClasses: Record<string, string> = {
 ---
 
 <Base title={tituloDisplay}>
-  <nav class="mb-5 text-xs text-gray-500" aria-label="Breadcrumb">
+  <nav class="reading-screen-only mb-5 text-xs text-gray-500" aria-label="Breadcrumb">
     <ol class="flex flex-wrap items-center gap-1.5">
       <li>
         <a href={base} class="hover:text-gray-300 transition-colors">Lecionário</a>
@@ -108,7 +113,7 @@ const corBadgeClasses: Record<string, string> = {
   </nav>
 
   <!-- Cabeçalho com cor litúrgica -->
-  <div class={`rounded-2xl border bg-gradient-to-b p-6 mb-8 ${corHeaderClasses[cor] ?? corHeaderClasses.gray}`}>
+  <div data-reading-header class={`rounded-2xl border bg-gradient-to-b p-6 mb-8 ${corHeaderClasses[cor] ?? corHeaderClasses.gray}`}>
     <div class="flex flex-wrap items-center gap-2 mb-3">
       <span class={`text-xs font-medium px-2.5 py-1 rounded-full ${corBadgeClasses[cor] ?? corBadgeClasses.gray}`}>
         {nomeEstacao(estacao?.toLowerCase() ?? estacao)}
@@ -120,7 +125,7 @@ const corBadgeClasses: Record<string, string> = {
     <h1 data-pagefind-meta="title" class="text-2xl font-bold text-white leading-tight">{tituloDisplay}</h1>
   </div>
 
-  <section data-pagefind-ignore class="mb-8 rounded-xl border border-gray-800 bg-gray-900/40 p-4">
+  <section data-pagefind-ignore class="reading-screen-only mb-8 rounded-xl border border-gray-800 bg-gray-900/40 p-4">
     <div class="flex flex-wrap items-center gap-2">
       <button
         type="button"
@@ -159,12 +164,13 @@ const corBadgeClasses: Record<string, string> = {
       </button>
     </div>
     <p data-export-status class="mt-3 min-h-5 text-sm text-gray-500" aria-live="polite"></p>
+    <ReadingPrintControls hasReflection={hasReflection} />
   </section>
 
   <script type="application/json" data-reading-export set:html={exportJson} />
 
   <!-- Conteúdo do arquivo .md renderizado -->
-  <div data-pagefind-body class="prose prose-invert prose-sm max-w-none
+  <div data-pagefind-body data-reading-content data-print-reflection={String(hasReflection)} class="prose prose-invert prose-sm max-w-none
     prose-headings:font-semibold prose-headings:text-gray-100
     prose-h2:text-lg prose-h2:mt-8 prose-h2:mb-3
     prose-p:text-gray-300 prose-p:leading-relaxed
@@ -180,8 +186,10 @@ const corBadgeClasses: Record<string, string> = {
     <Content />
   </div>
 
+  <p data-reading-print-source>Fonte: {readingUrl}</p>
+
   <!-- Navegação -->
-  <div class="mt-12 pt-6 border-t border-gray-800 flex flex-wrap items-center justify-between gap-3">
+  <div class="reading-screen-only mt-12 pt-6 border-t border-gray-800 flex flex-wrap items-center justify-between gap-3">
     <div class="flex-1 min-w-[220px]">
       {prev ? (
         <a

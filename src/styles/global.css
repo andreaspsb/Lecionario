@@ -3,6 +3,47 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+[data-reading-print-source] { display: none; }
+
+@media print {
+  @page { margin: 18mm; }
+
+  body:has([data-reading-content]) {
+    background: white !important;
+    color: black !important;
+    font-family: Georgia, serif;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+  body:has([data-reading-content]) > nav,
+  body:has([data-reading-content]) > footer,
+  .reading-screen-only { display: none !important; }
+
+  body:has([data-reading-content]) main { max-width: none; padding: 0; margin: 0; }
+  [data-reading-header] { background: none; border: 0; padding: 0; margin-bottom: 6mm; border-radius: 0; }
+  [data-reading-header] *, [data-reading-content] * { color: black !important; background: none !important; box-shadow: none !important; }
+  [data-reading-header] h1 { font-size: 19pt; }
+  [data-reading-header] span { padding: 0; }
+  [data-reading-content] { font-size: 11pt; --tw-prose-body: black; }
+  [data-reading-content] > h1,
+  [data-reading-content] > p:first-of-type,
+  [data-reading-content] > hr,
+  [data-print-section="intro"],
+  [data-print-readings="false"] > [data-print-section="readings"],
+  [data-print-reflection="false"] > [data-print-section="reflection"] { display: none !important; }
+  [data-reading-content] h2 { font-size: 15pt; }
+  [data-reading-content] h3 { font-size: 13pt; }
+  [data-reading-content] h4 { font-size: 11pt; }
+  [data-reading-content] :is(h1, h2, h3, h4) { break-after: avoid; }
+  [data-reading-content] p { orphans: 3; widows: 3; }
+  [data-reading-content] table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  [data-reading-content] :is(td, th) { border: 1px solid #777; padding: 2mm; overflow-wrap: anywhere; }
+  [data-reading-content] tr { break-inside: avoid; }
+  [data-reading-content] blockquote { border-left: 2px solid #777; padding-left: 4mm; }
+  [data-print-emphasis="true"] > [data-print-section="reflection"] { font-size: 12pt; line-height: 1.65; }
+  [data-reading-print-source] { display: block; font-size: 8pt; overflow-wrap: anywhere; margin-top: 8mm; }
+}
+
 @theme {
   --font-sans: Inter, system-ui, sans-serif;
   --font-serif: Georgia, serif;

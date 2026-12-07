@@ -8,6 +8,7 @@ import './annualCalendar.test';
 import './liturgicalWeek.test';
 import './currentSeason.test';
 import './readingExport.test';
+import './readingPrint.test';
 import './devotionalStatus.test';
 import './sumarioParser.test';
 import './contentIntegrity.test';

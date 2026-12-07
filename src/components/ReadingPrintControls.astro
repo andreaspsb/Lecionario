@@ -1,0 +1,63 @@
+---
+interface Props {
+  hasReflection: boolean;
+}
+const { hasReflection } = Astro.props;
+---
+
+<details data-reading-print data-pagefind-ignore class="mt-4 border-t border-gray-800 pt-4">
+  <summary class="cursor-pointer text-sm font-medium text-gray-200">Impressão e boletim</summary>
+  <fieldset class="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-300">
+    <legend class="mb-2 text-xs text-gray-500">Conteúdo da impressão</legend>
+    <label class="flex items-center gap-2">
+      <input type="checkbox" data-print-readings checked class="accent-blue-500" /> Referências bíblicas
+    </label>
+    <label class="flex items-center gap-2">
+      <input type="checkbox" data-print-reflection checked={hasReflection} disabled={!hasReflection} class="accent-blue-500" />
+      {hasReflection ? 'Reflexão' : 'Reflexão não preenchida'}
+    </label>
+    <label class="flex items-center gap-2">
+      <input type="checkbox" data-print-emphasis disabled={!hasReflection} class="accent-blue-500" /> Destacar reflexão
+    </label>
+  </fieldset>
+  <button type="button" data-print-button class="mt-4 rounded-md border border-gray-700 px-3 py-2 text-sm font-medium text-gray-200 hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed disabled:opacity-40">
+    Imprimir
+  </button>
+  <p data-print-status role="status" class="mt-2 min-h-5 text-sm text-gray-400"></p>
+</details>
+
+<script>
+  import { getPrintSection, canPrintSections, type PrintSection } from '../lib/readingPrint';
+
+  const controls = document.querySelector('[data-reading-print]');
+  const content = document.querySelector<HTMLElement>('[data-reading-content]');
+  const readings = controls?.querySelector<HTMLInputElement>('[data-print-readings]');
+  const reflection = controls?.querySelector<HTMLInputElement>('[data-print-reflection]');
+  const emphasis = controls?.querySelector<HTMLInputElement>('[data-print-emphasis]');
+  const button = controls?.querySelector<HTMLButtonElement>('[data-print-button]');
+  const status = controls?.querySelector('[data-print-status]');
+
+  if (content && readings && reflection && emphasis && button) {
+    let section: PrintSection = 'intro';
+    for (const child of content.children) {
+      if (!(child instanceof HTMLElement)) continue;
+      section = getPrintSection(child.tagName, child.textContent ?? '', section);
+      child.dataset.printSection = section;
+    }
+
+    const update = () => {
+      content.dataset.printReadings = String(readings.checked);
+      content.dataset.printReflection = String(reflection.checked);
+      content.dataset.printEmphasis = String(emphasis.checked && reflection.checked);
+      emphasis.disabled = !reflection.checked;
+      button.disabled = !canPrintSections(readings.checked, reflection.checked);
+      if (status) status.textContent = button.disabled ? 'Selecione pelo menos uma seção.' : '';
+    };
+    controls?.addEventListener('change', update);
+    button.addEventListener('click', () => {
+      update();
+      if (!button.disabled) window.print();
+    });
+    update();
+  }
+</script>

@@ -17,9 +17,12 @@ Site estático com as leituras do **Lecionário Comum Revisado** (*Revised Commo
 - **Navegar** — índice completo por ano e estação, com filtros por ano, estação e tipo
 - **Buscar** — busca full-text em todos os 1097 arquivos de leituras (Pagefind)
 - **Exportar leitura** — copiar texto, baixar Markdown/HTML e compartilhar link resumido nas páginas de leitura
+- **Impressão e boletim** — imprimir referências e/ou reflexão, com destaque opcional da reflexão e layout limpo para papel ou PDF
 - **Devocionais** — relatório interno em `/devocionais` com status das reflexões e filtros por ano, estação e preenchimento
 - **Tema dark** com cores litúrgicas por estação (roxo, branco, vermelho, verde)
 - **Deploy automático** para GitHub Pages via GitHub Actions
+
+Sugestões de funcionalidades ainda não implementadas estão consolidadas em [`docs/backlog-funcionalidades.md`](docs/backlog-funcionalidades.md).
 
 ## Conteúdo
 
@@ -110,7 +113,7 @@ npm run fix-reflexao    # adiciona ## Reflexão nos arquivos que não têm (idem
 
 Os scripts de geração preservam arquivos que já tiveram o placeholder `<!-- Texto devocional aqui -->` substituído por conteúdo real. Nesses casos, a regeneração não sobrescreve o arquivo, evitando perda de reflexões já preenchidas.
 
-Para inserir ou reformatar uma reflexão individual, use `npm run format-reflexao` a partir de `scripts/`.
+Para inserir ou reformatar uma reflexão individual, use `npm run format-reflexao` a partir de `scripts/`. No Codex, siga o fluxo documentado em [`docs/inserir-reflexao-codex.md`](docs/inserir-reflexao-codex.md).
 
 ## Validação
 
