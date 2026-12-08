@@ -5,11 +5,13 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  section?: 'lecionario' | 'harmonia' | 'portal';
 }
 
 const { title = 'Lecionário Comum Revisado', description = 'Lecionário Comum Revisado em português — Anos Litúrgicos A, B e C' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const basePath = base.replace(/\/$/, '');
+const section = Astro.props.section ?? (Astro.url.pathname.startsWith(`${basePath}/harmonia`) ? 'harmonia' : 'lecionario');
 ---
 
 <!doctype html>
@@ -20,20 +22,20 @@ const basePath = base.replace(/\/$/, '');
     <meta name="description" content={description} />
     <link rel="alternate" type="application/atom+xml" title="Leituras diárias — Atom" href={`${basePath}/feeds/leituras.atom`} />
     <link rel="alternate" type="application/rss+xml" title="Leituras diárias — RSS" href={`${basePath}/feeds/leituras.rss`} />
-    <title>{title} — LRC</title>
+    <title>{title} — {section === 'harmonia' ? 'Harmonia dos Evangelhos' : section === 'portal' ? 'Leituras e estudos bíblicos' : 'LRC'}</title>
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body class="min-h-screen bg-gray-950 text-gray-100 font-sans antialiased">
-    <NavBar />
-    <main class="max-w-4xl mx-auto px-4 py-8">
+    <NavBar section={section} />
+    <main id="conteudo" class:list={['max-w-4xl mx-auto px-4 py-8', { 'harmony-content': section === 'harmonia' }]}>
       <slot />
     </main>
     <footer data-pagefind-ignore class="border-t border-gray-800 mt-16 py-8 text-center text-sm text-gray-500">
-      <p>Lecionário Comum Revisado (RCL) — referências bíblicas em português</p>
-      <a class="mt-3 inline-block text-teal-300 hover:underline" href={`${basePath}/integracoes`}>Feeds e calendários</a>
+      <p>{section === 'harmonia' ? 'Harmonia dos Evangelhos — contexto, paralelos e teologia bíblica' : section === 'portal' ? 'Leituras e estudos bíblicos em português' : 'Lecionário Comum Revisado (RCL) — referências bíblicas em português'}</p>
+      {section === 'lecionario' && <a class="mt-3 inline-block text-teal-300 hover:underline" href={`${basePath}/integracoes`}>Feeds e calendários</a>}
     </footer>
   </body>
 </html>

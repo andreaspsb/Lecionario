@@ -2,6 +2,12 @@
 
 Site estático com as leituras do **Lecionário Comum Revisado** (*Revised Common Lectionary*) em português, organizado em três anos litúrgicos (A, B, C). Inclui leituras dominicais, festivas e feriais com busca full-text integrada.
 
+O site também reúne a **Harmonia dos Evangelhos**, com navegação e identidade próprias. A entrada `/` oferece as duas seções; a home litúrgica fica em `/lecionario`, e as rotas existentes das leituras e ferramentas são preservadas. `/harmonia` apresenta 220 seções importadas das seis notas de trabalho do Zotero, com passagens paralelas, links para a NAA no YouVersion e navegação sequencial. Os comentários ainda estão em preparação.
+
+As páginas individuais do lecionário também oferecem links para a NAA, sem reproduzir o texto bíblico. Intervalos descontínuos são separados; passagens entre capítulos abrem capítulos completos com indicação explícita.
+
+Consulte [escopo e critérios](docs/harmonia.md), [modelo de comentário](docs/harmonia-comentario-modelo.md) e `/harmonia/metodo`. Para reimportar somente títulos e referências, com Zotero aberto e sua API local habilitada: `python scripts/import-harmony.py`. O build utiliza o índice local versionado e não depende do Zotero. Revisar mudanças de ordem antes de reimportar se já houver comentários associados aos IDs.
+
 🔗 **[andreaspsb.github.io/Lecionario](https://andreaspsb.github.io/Lecionario)**
 
 ## Funcionalidades

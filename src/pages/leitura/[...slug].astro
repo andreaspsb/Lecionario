@@ -3,6 +3,8 @@ import { getCollection, render } from 'astro:content';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
+import NaaLinks from '../../components/NaaLinks.astro';
+import { extractReadingReferences } from '../../lib/bibleLinks';
 import { nomeEstacao, corLiturgica } from '../../lib/liturgicalCalendar';
 import { parseSumarioLinks, type SumarioLink } from '../../lib/sumarioParser';
 import { buildReadingExport } from '../../lib/readingExport';
@@ -131,6 +133,11 @@ const corBadgeClasses: Record<string, string> = {
     <FavoriteButton slug={entry.id} />
   </div>
 
+  <details data-pagefind-ignore class="reading-screen-only mb-8 rounded-xl border border-gray-700 p-5" open>
+    <summary class="cursor-pointer font-medium">Ler as passagens na NAA</summary>
+    <div class="mt-5 text-teal-200"><NaaLinks references={extractReadingReferences(sourceMarkdown)} /></div>
+    <p class="mt-4 text-xs text-gray-400">Links para o YouVersion em outra aba. Intervalos entre capítulos abrem os capítulos completos; indicações de parte de versículo abrem o versículo inteiro.</p>
+  </details>
   <details data-reading-tools data-pagefind-ignore open class="reading-screen-only mb-8 border-y border-gray-800 py-4">
     <summary class="mb-3 cursor-pointer text-sm font-medium text-gray-300">Exportar e imprimir</summary>
     <div class="flex flex-wrap items-center gap-2">

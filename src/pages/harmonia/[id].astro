@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import NaaLinks from '../../components/NaaLinks.astro';
+import { harmonySections, getHarmonyNeighbors } from '../../lib/harmony';
+
+export async function getStaticPaths() {
+  const comments = await getCollection('harmonia', ({ data }) => data.status === 'publicado');
+  return harmonySections.map(section => ({
+    params: { id: section.id },
+    props: { section, comment: comments.find(comment => comment.id === section.id) ?? null },
+  }));
+}
+const { section, comment } = Astro.props;
+const neighbors = getHarmonyNeighbors(section.id);
+const rendered = comment ? await render(comment) : null;
+const Content = rendered?.Content;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title={section.title} description={`Passagens paralelas: ${section.references.join('; ')}. Harmonia dos Evangelhos.`}>
+  <article data-pagefind-ignore={!comment ? true : undefined}>
+    <nav aria-label="Caminho da página" class="text-sm text-gray-400 mb-8"><a href={`${base}/harmonia`} class="underline underline-offset-4">Harmonia dos Evangelhos</a><span aria-hidden="true"> / </span><span>Seção {section.id}</span></nav>
+    <header class="harmony-heading">
+      <p class="harmony-eyebrow">Harmonia dos Evangelhos · {section.id}</p>
+      <h1 data-pagefind-meta="title">{comment?.data.titulo ?? section.title}</h1>
+    </header>
+    <section aria-labelledby="passagens" class="harmony-passages">
+      <h2 id="passagens" class="text-xl font-semibold mb-5">Passagens em paralelo</h2>
+      <NaaLinks references={section.references} />
+      <p class="text-xs text-gray-400 mt-5">Os links abrem a Nova Almeida Atualizada no YouVersion, em outra aba. Intervalos entre capítulos são apresentados como capítulos completos.</p>
+    </section>
+    {Content ? <div data-pagefind-body data-pagefind-filter="secao:Harmonia" class="prose prose-invert max-w-none"><Content /></div> : <section class="my-10 border-l-2 border-amber-700 pl-5" aria-labelledby="comentario">
+      <p class="harmony-eyebrow">Em preparação</p>
+      <h2 id="comentario" class="text-xl font-semibold mb-3">Comentário desta seção</h2>
+      <p class="text-gray-300 leading-relaxed">O comentário ainda não foi publicado. A pesquisa abordará o contexto de cada relato, os paralelos, as relações com o Antigo Testamento e as interpretações em debate.</p>
+      <a href={`${base}/harmonia/metodo`} class="harmony-method-link">Como os comentários serão preparados →</a>
+    </section>}
+    <nav data-pagefind-ignore aria-label="Navegação entre seções" class="grid sm:grid-cols-2 gap-6 border-t border-gray-700 pt-6 mt-12">
+      <div>{neighbors.previous && <a href={`${base}/harmonia/${neighbors.previous.id}`}><span class="block text-xs text-gray-400 mb-2">← Anterior · {neighbors.previous.id}</span>{neighbors.previous.title}</a>}</div>
+      <div class="sm:text-right">{neighbors.next && <a href={`${base}/harmonia/${neighbors.next.id}`}><span class="block text-xs text-gray-400 mb-2">Próxima · {neighbors.next.id} →</span>{neighbors.next.title}</a>}</div>
+    </nav>
+  </article>
+</Base>

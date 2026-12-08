@@ -1,0 +1,17 @@
+---
+import { buildNaaLinks } from '../lib/bibleLinks';
+interface Props { references: string[] }
+const { references } = Astro.props;
+---
+<ul class="space-y-4">
+  {references.map(reference => {
+    const links = buildNaaLinks(reference);
+    return <li>
+      <p class="font-medium">{reference}</p>
+      {links.length ? <ul class="mt-1 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        {links.map(link => <li><a class="underline underline-offset-4 hover:opacity-80" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} — NAA <span aria-hidden="true">↗</span><span class="sr-only"> (nova aba)</span></a></li>)}
+      </ul> : <p class="mt-1 text-sm text-gray-400">Sem link disponível na NAA para esta referência.</p>}
+      {/\b(?:Sabedoria|Baruc[h]?|Br|Sirácida|Sirach)\b/i.test(reference) && <p class="mt-2 text-xs text-gray-400">As referências a Sabedoria, Baruc e Sirácida não têm texto nesta edição da NAA. As demais alternativas, quando presentes, estão nos links acima.</p>}
+    </li>;
+  })}
+</ul>

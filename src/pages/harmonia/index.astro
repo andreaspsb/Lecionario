@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import { harmonySections } from '../../lib/harmony';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Harmonia dos Evangelhos" description="Uma leitura dos Evangelhos em paralelo, com atenção ao contexto e à voz de cada evangelista.">
+  <div data-pagefind-ignore>
+    <header class="harmony-heading">
+      <p class="harmony-eyebrow">Mateus · Marcos · Lucas · João</p>
+      <h1>Quatro vozes.<br />Uma história em diálogo.</h1>
+      <p class="harmony-intro">Percorra os relatos dos Evangelhos, compare suas perspectivas e acompanhe o desenvolvimento de uma harmonia comentada.</p>
+      <a href={`${base}/harmonia/metodo`} class="harmony-method-link">Conheça a proposta e o método →</a>
+    </header>
+    <section aria-labelledby="indice-titulo">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+        <div><p class="harmony-eyebrow">Percurso de leitura</p><h2 id="indice-titulo" class="text-2xl font-semibold">Índice das seções</h2></div>
+        <span class="text-sm text-gray-400">{harmonySections.length} seções · comentários em preparação</span>
+      </div>
+      <p class="text-sm text-gray-400 mb-6">A sequência organiza a leitura dos relatos; não pressupõe que toda relação cronológica esteja resolvida.</p>
+      <div id="harmony-search-controls" hidden class="mb-6">
+        <label for="harmony-search" class="block text-sm mb-2">Encontrar título ou passagem</label>
+        <input id="harmony-search" type="search" class="w-full rounded border border-gray-600 bg-gray-900 px-4 py-3" placeholder="Ex.: João, genealogia, Mateus 5" />
+        <p id="harmony-results" role="status" class="mt-2 text-sm text-gray-400"></p>
+      </div>
+      <ol class="harmony-index">
+        {harmonySections.map((section, index) => <li data-harmony-item data-search={`${section.title} ${section.references.join(' ')}`}>
+          <a href={`${base}/harmonia/${section.id}`}>
+            <span class="harmony-number" aria-hidden="true">{String(index + 1).padStart(3, '0')}</span>
+            <div><h3>{section.title}</h3><p>{section.references.join(' · ')}</p></div>
+            <span class="harmony-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>)}
+      </ol>
+    </section>
+  </div>
+</Base>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#harmony-search');
+  const controls = document.querySelector<HTMLElement>('#harmony-search-controls');
+  const results = document.querySelector<HTMLElement>('#harmony-results');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-harmony-item]')];
+  const normalize = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (input && controls && results) {
+    controls.hidden = false;
+    input.addEventListener('input', () => {
+      const query = normalize(input.value.trim());
+      let visible = 0;
+      for (const item of items) {
+        item.hidden = !normalize(item.dataset.search ?? '').includes(query);
+        if (!item.hidden) visible++;
+      }
+      results.textContent = `${visible} de ${items.length} seções`;
+    });
+  }
+</script>

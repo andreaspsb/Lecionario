@@ -1,111 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
-import DayCard from '../components/DayCard.astro';
-import { formatarData, nomeEstacao } from '../lib/liturgicalCalendar';
-import { getHomeHighlight } from '../lib/homeHighlight';
-import { getUpcomingReadings } from '../lib/dateNavigation';
-import { getCurrentSeasonKey } from '../lib/currentSeason';
-import { getTodayInAppTimeZone } from '../lib/localDate';
-
-// Calcula o dia litúrgico atual em build time
-const hoje = getTodayInAppTimeZone();
-const destaqueHome = getHomeHighlight(hoje);
-const proximosDias = getUpcomingReadings(hoje, 7);
-const estacaoAtual = getCurrentSeasonKey(hoje);
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-
-<Base title="Lecionário Comum Revisado">
-  <section class="mb-12">
-    <h1 class="text-3xl font-bold text-white mb-2">Lecionário Comum Revisado</h1>
-    <p class="text-gray-400">Leituras para o culto cristão em português — Anos A, B e C</p>
-  </section>
-
-  {destaqueHome ? (
-    <section class="mb-12">
-      <div class="flex items-center gap-2 mb-4">
-        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-        <h2 class="text-sm font-medium text-gray-400 uppercase tracking-wider">
-          {destaqueHome.label}
-        </h2>
-      </div>
-      <p class="text-xs text-gray-500 mb-4">{formatarData(destaqueHome.displayDate)}</p>
-      <DayCard dia={destaqueHome.dia} destaque />
-    </section>
-  ) : (
-    <section class="mb-12 p-6 rounded-xl border border-gray-800 text-center text-gray-400">
-      <p>Não foi possível identificar o dia litúrgico atual.</p>
-      <a href={`${base}/navegar`} class="text-blue-400 hover:underline mt-2 inline-block">
-        Navegar pelo índice →
+<Base title="Leituras e estudos bíblicos" section="portal" description="Duas formas de percorrer as Escrituras: o Lecionário Comum Revisado e a Harmonia dos Evangelhos.">
+  <div data-pagefind-ignore>
+    <header class="py-8 sm:py-16 max-w-2xl">
+      <p class="text-xs uppercase tracking-widest text-gray-400 mb-5">Leituras e estudos bíblicos</p>
+      <h1 class="text-4xl sm:text-5xl leading-tight font-serif mb-6">Um espaço para ler.<br />Dois caminhos para explorar.</h1>
+      <p class="text-gray-300 text-lg leading-relaxed">Acompanhe as leituras do ano cristão ou percorra os Evangelhos em paralelo.</p>
+    </header>
+    <div class="grid sm:grid-cols-2 gap-6">
+      <a href={`${base}/lecionario`} class="group border-t-2 border-teal-500 bg-gray-900/50 p-7 sm:p-9 hover:bg-gray-900 focus-visible:outline-2 focus-visible:outline-teal-300">
+        <p class="text-xs uppercase tracking-widest text-teal-300 mb-8">O ritmo do ano cristão</p>
+        <h2 class="text-3xl font-serif mb-4">Lecionário</h2>
+        <p class="text-gray-300 leading-relaxed mb-8">Leituras diárias, domingos e festas do Lecionário Comum Revisado, com reflexões organizadas nos anos A, B e C.</p>
+        <span class="text-teal-300">Entrar no lecionário →</span>
       </a>
-    </section>
-  )}
-
-  {estacaoAtual && (
-    <section class="mb-12 rounded-xl border border-gray-800 bg-gray-900/40 p-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p class="text-xs font-medium uppercase tracking-wider text-gray-500">Estação litúrgica</p>
-          <h2 class="mt-1 text-lg font-semibold text-gray-100">{nomeEstacao(estacaoAtual)}</h2>
-        </div>
-        <a href={`${base}/estacao`} class="text-sm text-blue-400 hover:underline">
-          Ver sequência da estação
-        </a>
-      </div>
-    </section>
-  )}
-
-  {proximosDias.length > 0 && (
-    <section class="mb-12">
-      <div class="flex items-center justify-between gap-4 mb-4">
-        <h2 class="text-lg font-semibold text-gray-100">Próximos 7 dias</h2>
-        <a href={`${base}/data`} class="text-sm text-blue-400 hover:underline">Escolher data</a>
-      </div>
-      <div class="divide-y divide-gray-800 rounded-xl border border-gray-800 bg-gray-900/30">
-        {proximosDias.map((reading) => (
-          <a
-            href={`${base}/leitura/${reading.slug}`}
-            class="grid gap-1 px-4 py-3 hover:bg-gray-800/40 transition-colors sm:grid-cols-[12rem_1fr]"
-          >
-            <div>
-              <p class="text-sm font-medium text-gray-200">{formatarData(reading.date)}</p>
-              <p class="text-xs text-gray-500">{reading.label}</p>
-            </div>
-            <div>
-              <p class="text-sm text-gray-100">{reading.dia.nome}</p>
-              {reading.label === 'Domingo mais recente' && (
-                <p class="text-xs text-gray-500">Referência: {formatarData(reading.sourceDate)}</p>
-              )}
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
-
-  <section>
-    <h2 class="text-lg font-semibold text-gray-100 mb-4">Explorar</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      {(['A', 'B', 'C'] as const).map((ano) => (
-        <a
-          href={`${base}/navegar#ano-${ano.toLowerCase()}`}
-          class="block rounded-xl border border-gray-800 bg-gray-900/40 p-5 text-center hover:bg-gray-800/60 transition-colors"
-        >
-          <span class="text-2xl font-bold text-white">Ano {ano}</span>
-          <p class="text-sm text-gray-400 mt-1">
-            {ano === 'A' ? 'Mateus' : ano === 'B' ? 'Marcos' : 'Lucas'}
-          </p>
-        </a>
-      ))}
+      <a href={`${base}/harmonia`} class="group border-t-2 border-amber-500 bg-gray-900/50 p-7 sm:p-9 hover:bg-gray-900 focus-visible:outline-2 focus-visible:outline-amber-300">
+        <p class="text-xs uppercase tracking-widest text-amber-300 mb-8">Os relatos em diálogo</p>
+        <h2 class="text-3xl font-serif mb-4">Harmonia dos Evangelhos</h2>
+        <p class="text-gray-300 leading-relaxed mb-8">Um percurso pelos relatos de Jesus, com passagens paralelas e uma proposta de comentário histórico, literário e teológico.</p>
+        <span class="text-amber-300">Explorar a harmonia →</span>
+      </a>
     </div>
-  </section>
-
-  <section class="mt-8">
-    <a
-      href={`${base}/navegar`}
-      class="flex items-center justify-center gap-2 w-full rounded-xl border border-gray-700 px-6 py-4 text-gray-300 hover:bg-gray-800/50 hover:text-white transition-colors"
-    >
-      Ver índice completo →
-    </a>
-  </section>
+  </div>
 </Base>

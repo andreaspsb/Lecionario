@@ -1,4 +1,6 @@
 import './liturgicalCalendar.test';
+import './bibleLinks.test';
+import './harmony.test';
 import './calendarResolution.test';
 import './localDate.test';
 import './homeHighlight.test';

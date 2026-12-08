@@ -1,0 +1,2185 @@
+[
+  {
+    "id": "001",
+    "title": "Prefácio",
+    "references": [
+      "Lucas 1:1-4"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "001 Luke 1:1-4"
+  },
+  {
+    "id": "002",
+    "title": "A encarnação do Verbo",
+    "references": [
+      "João 1:1-18"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "002 John 1:1-18"
+  },
+  {
+    "id": "003",
+    "title": "A genealogia de Jesus Cristo",
+    "references": [
+      "Mateus 1:1-17",
+      "Lucas 3:23-38"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "003 Matthew 1:1-17 Luke 3:23-38"
+  },
+  {
+    "id": "004",
+    "title": "O nascimento de João Batista é anunciado",
+    "references": [
+      "Lucas 1:5-25"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "004 Luke 1:5-25"
+  },
+  {
+    "id": "005",
+    "title": "O nascimento de Jesus é anunciado",
+    "references": [
+      "Lucas 1:26-38"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "005 Luke 1:26-38"
+  },
+  {
+    "id": "006",
+    "title": "Maria visita Isabel",
+    "references": [
+      "Lucas 1:39-45"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "006 Luke 1:39-45"
+  },
+  {
+    "id": "007",
+    "title": "O cântico de Maria",
+    "references": [
+      "Lucas 1:46-56"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "007 Luke 1:46-56"
+  },
+  {
+    "id": "008",
+    "title": "O nascimento de João Batista",
+    "references": [
+      "Lucas 1:57-80"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "008 Luke 1:57-80"
+  },
+  {
+    "id": "009",
+    "title": "O nascimento de Jesus Cristo",
+    "references": [
+      "Mateus 1:18-25"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "009 Matthew 1:18-25"
+  },
+  {
+    "id": "010",
+    "title": "O nascimento de Jesus Cristo",
+    "references": [
+      "Lucas 2:1-7"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "010 Luke 2:1-7"
+  },
+  {
+    "id": "011",
+    "title": "Os pastores e os anjos",
+    "references": [
+      "Lucas 2:8-20"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "011 Luke 2:8-20"
+  },
+  {
+    "id": "012",
+    "title": "A circuncisão de Jesus",
+    "references": [
+      "Lucas 2:21"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "012 Luke 2:21"
+  },
+  {
+    "id": "013",
+    "title": "A apresentação de Jesus no templo",
+    "references": [
+      "Lucas 2:22-38"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "013 Luke 2:22-38"
+  },
+  {
+    "id": "014",
+    "title": "A visita dos magos",
+    "references": [
+      "Mateus 2:1-12"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "014 Matthew 2:1-12"
+  },
+  {
+    "id": "015",
+    "title": "A fuga para o Egito",
+    "references": [
+      "Mateus 2:13-18"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "015 Matthew 2:13-18"
+  },
+  {
+    "id": "016",
+    "title": "A volta do Egito",
+    "references": [
+      "Mateus 2:19-23",
+      "Lucas 2:39"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "016 Matthew 2:19-23 Luke 2:39"
+  },
+  {
+    "id": "017",
+    "title": "Lucas 2:40",
+    "references": [
+      "Lucas 2:40"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "017 Luke 2:40"
+  },
+  {
+    "id": "018",
+    "title": "O menino Jesus no templo",
+    "references": [
+      "Lucas 2:41-50"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "018 Luke 2:41-50"
+  },
+  {
+    "id": "019",
+    "title": "Lucas 2:51-52",
+    "references": [
+      "Lucas 2:51-52"
+    ],
+    "sourceNote": "FINIAIKX",
+    "sourceHeading": "019 Luke 2:51-52"
+  },
+  {
+    "id": "020",
+    "title": "Marcos 1:1 / Lucas 3:1-2",
+    "references": [
+      "Marcos 1:1",
+      "Lucas 3:1-2"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "020 Mark 1:1 Luke 3:1-2"
+  },
+  {
+    "id": "021",
+    "title": "A pregação de João Batista",
+    "references": [
+      "Marcos 1:2-6",
+      "Mateus 3:1-6",
+      "Lucas 3:3-6"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "021 Mark 1:2-6 Matthew 3:1-6 Luke 3:3-6"
+  },
+  {
+    "id": "022",
+    "title": "Mateus 3:7-10 / Lucas 3:7-14",
+    "references": [
+      "Mateus 3:7-10",
+      "Lucas 3:7-14"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "022 Matthew 3:7-10 Luke 3:7-14"
+  },
+  {
+    "id": "023",
+    "title": "Marcos 1:7-8 / Mateus 3:11-12 / Lucas 3:15-18",
+    "references": [
+      "Marcos 1:7-8",
+      "Mateus 3:11-12",
+      "Lucas 3:15-18"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "023 Mark 1:7-8 Matthew 3:11-12 Luke 3:15-18"
+  },
+  {
+    "id": "024",
+    "title": "O batismo de Jesus",
+    "references": [
+      "Marcos 1:9-11",
+      "Mateus 3:13-17",
+      "Lucas 3:21-23"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "024 Mark 1:9-11 Matthew 3:13-17 Luke 3:21-23"
+  },
+  {
+    "id": "025",
+    "title": "A tentação de Jesus",
+    "references": [
+      "Marcos 1:12-13",
+      "Mateus 4:1-11",
+      "Lucas 4:1-13"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "025 Mark 1:12-13 Matthew 4:1-11 Luke 4:1-13"
+  },
+  {
+    "id": "026",
+    "title": "O testemunho de João Batista",
+    "references": [
+      "João 1:19-28"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "026 John 1:19-28"
+  },
+  {
+    "id": "027",
+    "title": "O Cordeiro de Deus",
+    "references": [
+      "João 1:29-34"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "027 John 1:29-34"
+  },
+  {
+    "id": "028",
+    "title": "Os primeiros discípulos de Jesus",
+    "references": [
+      "João 1:35-51"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "028 John 1:35-51"
+  },
+  {
+    "id": "029",
+    "title": "O casamento em Caná da Galileia",
+    "references": [
+      "João 2:1-11"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "029 John 2:1-11"
+  },
+  {
+    "id": "030",
+    "title": "João 2:12",
+    "references": [
+      "João 2:12"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "030 John 2:12"
+  },
+  {
+    "id": "031",
+    "title": "Jesus purifica o templo",
+    "references": [
+      "João 2:13-22"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "031 John 2:13-22"
+  },
+  {
+    "id": "032",
+    "title": "Jesus conhece todas as pessoas",
+    "references": [
+      "João 2:23-3:21"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "032 John 2:23-3:21"
+  },
+  {
+    "id": "033",
+    "title": "Jesus e João Batista",
+    "references": [
+      "João 3:22-36"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "033 John 3:22-36"
+  },
+  {
+    "id": "034",
+    "title": "O começo do ministério na Galileia",
+    "references": [
+      "João 4:1-4",
+      "Lucas 3:19-20",
+      "Marcos 1:14",
+      "Mateus 4:12",
+      "Lucas 4:14"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "034 John 4:1-4 Luke 3:19-20 Mark 1:14 Matthew 4:12 Luke 4:14"
+  },
+  {
+    "id": "035",
+    "title": "Jesus e a mulher samaritana",
+    "references": [
+      "João 4:5-42"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "035 John 4:5-42"
+  },
+  {
+    "id": "036",
+    "title": "João 4:43-45",
+    "references": [
+      "João 4:43-45"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "036 John 4:43-45"
+  },
+  {
+    "id": "037",
+    "title": "O começo do ministério na Galileia",
+    "references": [
+      "Marcos 1:14-15",
+      "Mateus 4:17",
+      "Lucas 4:14-15"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "037 Mark 1:14-15 Matthew 4:17 Luke 4:14-15"
+  },
+  {
+    "id": "038",
+    "title": "A cura do filho de um oficial do rei",
+    "references": [
+      "João 4:46-54"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "038 John 4:46-54"
+  },
+  {
+    "id": "039",
+    "title": "Jesus é rejeitado em Nazaré",
+    "references": [
+      "Lucas 4:16-31"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "039 Luke 4:16-31"
+  },
+  {
+    "id": "040",
+    "title": "Mateus 4:13-16",
+    "references": [
+      "Mateus 4:13-16"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "040 Matthew 4:13-16"
+  },
+  {
+    "id": "041",
+    "title": "Jesus chama quatro pescadores",
+    "references": [
+      "Marcos 1:16-20",
+      "Mateus 4:18-22",
+      "Lucas 5:1-11"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "041 Mark 1:16-20 Matthew 4:18-22 Luke 5:1-11"
+  },
+  {
+    "id": "042",
+    "title": "A cura de um endemoniado em Cafarnaum",
+    "references": [
+      "Marcos 1:21-28",
+      "Lucas 4:31-37"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "042 Mark 1:21-28 Luke 4:31-37"
+  },
+  {
+    "id": "043",
+    "title": "A cura da sogra de Pedro",
+    "references": [
+      "Marcos 1:29-34",
+      "Mateus 8:14-17",
+      "Lucas 4:38-41"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "043 Mark 1:29-34 Matthew 8:14-17 Luke 4:38-41"
+  },
+  {
+    "id": "044",
+    "title": "Jesus prega nas sinagogas",
+    "references": [
+      "Marcos 1:35-39",
+      "Mateus 4:23-25",
+      "Lucas 4:42-44"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "044 Mark 1:35-39 Matthew 4:23-25 Luke 4:42-44"
+  },
+  {
+    "id": "045",
+    "title": "A cura de um leproso",
+    "references": [
+      "Marcos 1:40-45",
+      "Mateus 8:2-4",
+      "Lucas 5:12-16"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "045 Mark 1:40-45 Matthew 8:2-4 Luke 5:12-16"
+  },
+  {
+    "id": "046",
+    "title": "A cura de um paralítico em Cafarnaum",
+    "references": [
+      "Marcos 2:1-12",
+      "Mateus 9:1-8",
+      "Lucas 5:17-26"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "046 Mark 2:1-12 Matthew 9:1-8 Luke 5:17-26"
+  },
+  {
+    "id": "047",
+    "title": "O chamado de Levi",
+    "references": [
+      "Marcos 2:13-17",
+      "Mateus 9:9-13",
+      "Lucas 5:27-32"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "047 Mark 2:13-17 Matthew 9:9-13 Luke 5:27-32"
+  },
+  {
+    "id": "048",
+    "title": "A questão do jejum",
+    "references": [
+      "Marcos 2:18-22",
+      "Mateus 9:14-17",
+      "Lucas 5:33-39"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "048 Mark 2:18-22 Matthew 9:14-17 Luke 5:33-39"
+  },
+  {
+    "id": "049",
+    "title": "A cura de um paralítico",
+    "references": [
+      "João 5:1-47"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "049 John 5:1-47"
+  },
+  {
+    "id": "050",
+    "title": "Jesus é senhor do sábado",
+    "references": [
+      "Marcos 2:23-28",
+      "Mateus 12:1-8",
+      "Lucas 6:1-5"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "050 Mark 2:23-28 Matthew 12:1-8 Luke 6:1-5"
+  },
+  {
+    "id": "051",
+    "title": "O homem da mão ressequida",
+    "references": [
+      "Marcos 3:1-6",
+      "Mateus 12:9-14",
+      "Lucas 6:6-11"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "051 Mark 3:1-6 Matthew 12:9-14 Luke 6:6-11"
+  },
+  {
+    "id": "052",
+    "title": "Jesus cura muitos à beira-mar",
+    "references": [
+      "Marcos 3:7-12",
+      "Mateus 12:15-21"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "052 Mark 3:7-12 Matthew 12:15-21"
+  },
+  {
+    "id": "053",
+    "title": "Os doze apóstolos",
+    "references": [
+      "Marcos 3:13-19",
+      "Lucas 6:12-16"
+    ],
+    "sourceNote": "2NSVDT8S",
+    "sourceHeading": "053 Mark 3:13-19 Luke 6:12-16"
+  },
+  {
+    "id": "054",
+    "title": "O sermão do monte",
+    "references": [
+      "Mateus 5:1-2",
+      "Lucas 6:17-19"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "054 Matthew 5:1-2 Luke 6:17-19"
+  },
+  {
+    "id": "055",
+    "title": "As bem-aventuranças",
+    "references": [
+      "Mateus 5:3-12",
+      "Lucas 6:20-26"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "055 Matthew 5:3-12 Luke 6:20-26"
+  },
+  {
+    "id": "056",
+    "title": "Sal e luz",
+    "references": [
+      "Mateus 5:13-20"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "056 Matthew 5:13-20"
+  },
+  {
+    "id": "057",
+    "title": "Ensino a respeito da ira",
+    "references": [
+      "Mateus 5:21-26"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "057 Matthew 5:21-26"
+  },
+  {
+    "id": "058",
+    "title": "Ensino a respeito do adultério",
+    "references": [
+      "Mateus 5:27-30"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "058 Matthew 5:27-30"
+  },
+  {
+    "id": "059",
+    "title": "Ensino a respeito do divórcio",
+    "references": [
+      "Mateus 5:31-32"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "059 Matthew 5:31-32"
+  },
+  {
+    "id": "060",
+    "title": "Ensino a respeito de juramentos",
+    "references": [
+      "Mateus 5:33-37"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "060 Matthew 5:33-37"
+  },
+  {
+    "id": "061",
+    "title": "Ensino a respeito da vingança",
+    "references": [
+      "Mateus 5:38-42",
+      "Lucas 6:27-30"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "061 Matthew 5:38-42 Luke 6:27-30"
+  },
+  {
+    "id": "062",
+    "title": "O amor aos inimigos",
+    "references": [
+      "Mateus 5:43-48",
+      "Lucas 6:32-36"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "062 Matthew 5:43-48 Luke 6:32-36"
+  },
+  {
+    "id": "063",
+    "title": "Ensino a respeito das esmolas",
+    "references": [
+      "Mateus 6:1-4"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "063 Matthew 6:1-4"
+  },
+  {
+    "id": "064",
+    "title": "Ensino a respeito da oração",
+    "references": [
+      "Mateus 6:5-15"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "064 Matthew 6:5-15"
+  },
+  {
+    "id": "065",
+    "title": "Ensino a respeito do jejum",
+    "references": [
+      "Mateus 6:16-18"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "065 Matthew 6:16-18"
+  },
+  {
+    "id": "066",
+    "title": "Os tesouros no céu",
+    "references": [
+      "Mateus 6:19-21"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "066 Matthew 6:19-21"
+  },
+  {
+    "id": "067",
+    "title": "A luz do corpo",
+    "references": [
+      "Mateus 6:22-23"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "067 Matthew 6:22-23"
+  },
+  {
+    "id": "068",
+    "title": "Os dois senhores",
+    "references": [
+      "Mateus 6:24"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "068 Matthew 6:24"
+  },
+  {
+    "id": "069",
+    "title": "As preocupações",
+    "references": [
+      "Mateus 6:25-34"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "069 Matthew 6:25-34"
+  },
+  {
+    "id": "070",
+    "title": "O hábito de julgar os outros",
+    "references": [
+      "Mateus 7:1-6",
+      "Lucas 6:37-42"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "070 Matthew 7:1-6 Luke 6:37-42"
+  },
+  {
+    "id": "071",
+    "title": "Jesus encoraja a oração",
+    "references": [
+      "Mateus 7:7-12"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "071 Matthew 7:7-12"
+  },
+  {
+    "id": "072",
+    "title": "A porta estreita",
+    "references": [
+      "Mateus 7:13-14"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "072 Matthew 7:13-14"
+  },
+  {
+    "id": "073",
+    "title": "Os falsos profetas",
+    "references": [
+      "Mateus 7:15-20",
+      "Lucas 6:43-45"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "073 Matthew 7:15-20 Luke 6:43-45"
+  },
+  {
+    "id": "074",
+    "title": "Quem entra no Reino dos Céus",
+    "references": [
+      "Mateus 7:21-23"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "074 Matthew 7:21-23"
+  },
+  {
+    "id": "075",
+    "title": "Os dois fundamentos",
+    "references": [
+      "Mateus 7:24-27",
+      "Lucas 6:46-49"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "075 Matthew 7:24-27 Luke 6:46-49"
+  },
+  {
+    "id": "076",
+    "title": "O fim do sermão do monte",
+    "references": [
+      "Mateus 7:28-8:1"
+    ],
+    "sourceNote": "JES4G4G8",
+    "sourceHeading": "076 Matthew 7:28-8:1"
+  },
+  {
+    "id": "077",
+    "title": "A cura do servo de um centurião",
+    "references": [
+      "Mateus 8:5-13",
+      "Lucas 7:1-10"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "077 Matthew 8:5-13 Luke 7:1-10"
+  },
+  {
+    "id": "078",
+    "title": "A ressurreição do filho de uma viúva",
+    "references": [
+      "Lucas 7:11-17"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "078 Luke 7:11-17"
+  },
+  {
+    "id": "079",
+    "title": "Os mensageiros de João Batista",
+    "references": [
+      "Mateus 11:2-19",
+      "Lucas 7:18-35"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "079 Matthew 11:2-19 Luke 7:18-35"
+  },
+  {
+    "id": "080",
+    "title": "Ai das cidades impenitentes!",
+    "references": [
+      "Mateus 11:20-24",
+      "Lucas 10:13-15"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "080 Matthew 11:20-24 Luke 10:13-15"
+  },
+  {
+    "id": "081",
+    "title": "Jesus, Salvador dos humildes",
+    "references": [
+      "Mateus 11:25-27",
+      "Lucas 10:21-22"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "081 Matthew 11:25-27 Luke 10:21-22"
+  },
+  {
+    "id": "082",
+    "title": "Venham a mim",
+    "references": [
+      "Mateus 11:28-30"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "082 Matthew 11:28-30"
+  },
+  {
+    "id": "083",
+    "title": "A pecadora que ungiu os pés de Jesus",
+    "references": [
+      "Lucas 7:36-50"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "083 Luke 7:36-50"
+  },
+  {
+    "id": "084",
+    "title": "As mulheres que seguiam Jesus",
+    "references": [
+      "Lucas 8:1-3"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "084 Luke 8:1-3"
+  },
+  {
+    "id": "085",
+    "title": "Jesus e Belzebu",
+    "references": [
+      "Marcos 3:19-30",
+      "Mateus 12:22-37"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "085 Mark 3:19-30 Matthew 12:22-37"
+  },
+  {
+    "id": "086",
+    "title": "O sinal de Jonas",
+    "references": [
+      "Mateus 12:38-45"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "086 Matthew 12:38-45"
+  },
+  {
+    "id": "087",
+    "title": "A mãe e os irmãos de Jesus",
+    "references": [
+      "Marcos 3:31-35",
+      "Mateus 12:46-50",
+      "Lucas 8:19-21"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "087 Mark 3:31-35 Matthew 12:46-50 Luke 8:19-21"
+  },
+  {
+    "id": "088",
+    "title": "Marcos 4:1-2 / Mateus 13:1-3 / Lucas 8:4",
+    "references": [
+      "Marcos 4:1-2",
+      "Mateus 13:1-3",
+      "Lucas 8:4"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "088 Mark 4:1-2 Matthew 13:1-3 Luke 8:4"
+  },
+  {
+    "id": "089",
+    "title": "A parábola do semeador",
+    "references": [
+      "Marcos 4:3-25",
+      "Mateus 13:3-23",
+      "Lucas 8:5-18"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "089 Mark 4:3-25 Matthew 13:3-23 Luke 8:5-18"
+  },
+  {
+    "id": "090",
+    "title": "A parábola da semente",
+    "references": [
+      "Marcos 4:26-29"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "090 Mark 4:26-29"
+  },
+  {
+    "id": "091",
+    "title": "A parábola do joio",
+    "references": [
+      "Mateus 13:24-30"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "091 Matthew 13:24-30"
+  },
+  {
+    "id": "092",
+    "title": "A parábola do grão de mostarda",
+    "references": [
+      "Marcos 4:30-32",
+      "Mateus 13:31-32"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "092 Mark 4:30-32 Matthew 13:31-32"
+  },
+  {
+    "id": "093",
+    "title": "O uso das parábolas",
+    "references": [
+      "Marcos 4:33-34",
+      "Mateus 13:33-35"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "093 Mark 4:33-34 Matthew 13:33-35"
+  },
+  {
+    "id": "094",
+    "title": "A explicação da parábola do joio",
+    "references": [
+      "Mateus 13:36-43"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "094 Matthew 13:36-43"
+  },
+  {
+    "id": "095",
+    "title": "A parábola do tesouro escondido",
+    "references": [
+      "Mateus 13:44"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "095 Matthew 13:44"
+  },
+  {
+    "id": "096",
+    "title": "A parábola da pérola",
+    "references": [
+      "Mateus 13:45-46"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "096 Matthew 13:45-46"
+  },
+  {
+    "id": "097",
+    "title": "A parábola da rede",
+    "references": [
+      "Mateus 13:47-50"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "097 Matthew 13:47-50"
+  },
+  {
+    "id": "098",
+    "title": "Coisas novas e velhas",
+    "references": [
+      "Mateus 13:51-53"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "098 Matthew 13:51-53"
+  },
+  {
+    "id": "099",
+    "title": "Jesus acalma uma tempestade",
+    "references": [
+      "Marcos 4:35-41",
+      "Mateus 8:18,23-27",
+      "Lucas 8:22-25"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "099 Mark 4:35-41 Matthew 8:18,23-27 Luke 8:22-25"
+  },
+  {
+    "id": "100",
+    "title": "A cura do endemoniado geraseno",
+    "references": [
+      "Marcos 5:1-20",
+      "Mateus 8:28-34",
+      "Lucas 8:26-39"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "100 Mark 5:1-20 Matthew 8:28-34 Luke 8:26-39"
+  },
+  {
+    "id": "101",
+    "title": "O pedido de Jairo",
+    "references": [
+      "Marcos 5:21-43",
+      "Mateus 9:18-26",
+      "Lucas 8:40-56"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "101 Mark 5:21-43 Matthew 9:18-26 Luke 8:40-56"
+  },
+  {
+    "id": "102",
+    "title": "A cura de dois cegos",
+    "references": [
+      "Mateus 9:27-34"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "102 Matthew 9:27-34"
+  },
+  {
+    "id": "103",
+    "title": "Jesus é rejeitado em Nazaré",
+    "references": [
+      "Marcos 6:1-6",
+      "Mateus 13:54-58"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "103 Mark 6:1-6 Matthew 13:54-58"
+  },
+  {
+    "id": "104",
+    "title": "As instruções para os doze",
+    "references": [
+      "Marcos 6:6-13",
+      "Mateus 9:35-11:1",
+      "Lucas 9:1-6"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "104 Mark 6:6-13 Matthew 9:35-11:1 Luke 9:1-6"
+  },
+  {
+    "id": "105",
+    "title": "A morte de João Batista",
+    "references": [
+      "Marcos 6:14-29",
+      "Mateus 14:1-12",
+      "Lucas 9:7-9"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "105 Mark 6:14-29 Matthew 14:1-12 Luke 9:7-9"
+  },
+  {
+    "id": "106",
+    "title": "A primeira multiplicação de pães e peixes",
+    "references": [
+      "Marcos 6:30-44",
+      "Mateus 14:13-21",
+      "Lucas 9:10-17",
+      "João 6:1-13"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "106 Mark 6:30-44 Matthew 14:13-21 Luke 9:10-17 John 6:1-13"
+  },
+  {
+    "id": "107",
+    "title": "Marcos 6:45-46 / Mateus 14:22-23 / João 6:14-15",
+    "references": [
+      "Marcos 6:45-46",
+      "Mateus 14:22-23",
+      "João 6:14-15"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "107 Mark 6:45-46 Matthew 14:22-23 John 6:14-15"
+  },
+  {
+    "id": "108",
+    "title": "Jesus anda sobre o mar",
+    "references": [
+      "Marcos 6:47-52",
+      "Mateus 14:24-33",
+      "João 6:16-21"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "108 Mark 6:47-52 Matthew 14:24-33 John 6:16-21"
+  },
+  {
+    "id": "109",
+    "title": "Jesus cura em Genesaré",
+    "references": [
+      "Marcos 6:53-56",
+      "Mateus 14:34-36"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "109 Mark 6:53-56 Matthew 14:34-36"
+  },
+  {
+    "id": "110",
+    "title": "Jesus, o pão da vida",
+    "references": [
+      "João 6:22-71"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "110 John 6:22-71"
+  },
+  {
+    "id": "111",
+    "title": "Jesus e a tradição dos anciãos",
+    "references": [
+      "Marcos 7:1-23",
+      "Mateus 15:1-20",
+      "João 7:1"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "111 Mark 7:1-23 Matthew 15:1-20 John 7:1"
+  },
+  {
+    "id": "112",
+    "title": "A mulher siro-fenícia",
+    "references": [
+      "Marcos 7:24-30",
+      "Mateus 15:21-28"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "112 Mark 7:24-30 Matthew 15:21-28"
+  },
+  {
+    "id": "113",
+    "title": "A cura de um surdo e gago",
+    "references": [
+      "Marcos 7:31-8:9",
+      "Mateus 15:29-38"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "113 Mark 7:31-8:9 Matthew 15:29-38"
+  },
+  {
+    "id": "114",
+    "title": "O pedido por um sinal",
+    "references": [
+      "Marcos 8:10-12",
+      "Mateus 15:39-16:4"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "114 Mark 8:10-12 Matthew 15:39-16:4"
+  },
+  {
+    "id": "115",
+    "title": "O fermento dos fariseus e o fermento de Herodes",
+    "references": [
+      "Marcos 8:13-26",
+      "Mateus 16:5-12"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "115 Mark 8:13-26 Matthew 16:5-12"
+  },
+  {
+    "id": "116",
+    "title": "A confissão de Pedro",
+    "references": [
+      "Marcos 8:27-30",
+      "Mateus 16:13-20",
+      "Lucas 9:18-21"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "116 Mark 8:27-30 Matthew 16:13-20 Luke 9:18-21"
+  },
+  {
+    "id": "117",
+    "title": "Jesus prediz a sua morte e ressurreição",
+    "references": [
+      "Marcos 8:31-37",
+      "Mateus 16:21-26",
+      "Lucas 9:22-25"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "117 Mark 8:31-37 Matthew 16:21-26 Luke 9:22-25"
+  },
+  {
+    "id": "118",
+    "title": "Marcos 8:38-9:1 / Mateus 16:27-28 / Lucas 9:26-27",
+    "references": [
+      "Marcos 8:38-9:1",
+      "Mateus 16:27-28",
+      "Lucas 9:26-27"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "118 Mark 8:38-9:1 Matthew 16:27-28 Luke 9:26-27"
+  },
+  {
+    "id": "119",
+    "title": "A transfiguração de Jesus",
+    "references": [
+      "Marcos 9:2-8",
+      "Mateus 17:1-8",
+      "Lucas 9:28-36"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "119 Mark 9:2-8 Matthew 17:1-8 Luke 9:28-36"
+  },
+  {
+    "id": "120",
+    "title": "A vinda de Elias",
+    "references": [
+      "Marcos 9:9-13",
+      "Mateus 17:9-13",
+      "Lucas 9:36"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "120 Mark 9:9-13 Matthew 17:9-13 Luke 9:36"
+  },
+  {
+    "id": "121",
+    "title": "A cura de um menino",
+    "references": [
+      "Marcos 9:14-29",
+      "Mateus 17:14-20",
+      "Lucas 9:37-43"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "121 Mark 9:14-29 Matthew 17:14-20 Luke 9:37-43"
+  },
+  {
+    "id": "122",
+    "title": "De novo Jesus prediz a sua morte e ressurreição",
+    "references": [
+      "Marcos 9:30-32",
+      "Mateus 17:22-23",
+      "Lucas 9:43-45"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "122 Mark 9:30-32 Matthew 17:22-23 Luke 9:43-45"
+  },
+  {
+    "id": "123",
+    "title": "Jesus paga imposto",
+    "references": [
+      "Mateus 17:24-27"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "123 Matthew 17:24-27"
+  },
+  {
+    "id": "124",
+    "title": "O maior no Reino dos Céus",
+    "references": [
+      "Marcos 9:33-37",
+      "Mateus 18:1-5",
+      "Lucas 9:46-48"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "124 Mark 9:33-37 Matthew 18:1-5 Luke 9:46-48"
+  },
+  {
+    "id": "125",
+    "title": "Quem não é contra nós é por nós",
+    "references": [
+      "Marcos 9:38-50",
+      "Mateus 18:6-14",
+      "Lucas 9:49-50"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "125 Mark 9:38-50 Matthew 18:6-14 Luke 9:49-50"
+  },
+  {
+    "id": "126",
+    "title": "Como tratar um irmão que peca",
+    "references": [
+      "Mateus 18:15-35"
+    ],
+    "sourceNote": "LII8WEIX",
+    "sourceHeading": "126 Matthew 18:15-35"
+  },
+  {
+    "id": "127",
+    "title": "Jesus põe à prova os que querem segui-lo",
+    "references": [
+      "Mateus 8:19-22",
+      "Lucas 9:57-62"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "127 Matthew 8:19-22 Luke 9:57-62"
+  },
+  {
+    "id": "128",
+    "title": "A incredulidade dos irmãos de Jesus",
+    "references": [
+      "João 7:2-9"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "128 John 7:2-9"
+  },
+  {
+    "id": "129",
+    "title": "Os samaritanos não recebem Jesus",
+    "references": [
+      "Lucas 9:51-56",
+      "João 7:10"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "129 Luke 9:51-56 John 7:10"
+  },
+  {
+    "id": "130",
+    "title": "Jesus na Festa dos Tabernáculos",
+    "references": [
+      "João 7:11-52"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "130 John 7:11-52"
+  },
+  {
+    "id": "131",
+    "title": "A mulher adúltera",
+    "references": [
+      "João 7:53-8:11"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "131 John 7:53-8:11"
+  },
+  {
+    "id": "132",
+    "title": "Jesus, a luz do mundo",
+    "references": [
+      "João 8:12-20"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "132 John 8:12-20"
+  },
+  {
+    "id": "133",
+    "title": "Jesus defende a sua missão e autoridade",
+    "references": [
+      "João 8:21-59"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "133 John 8:21-59"
+  },
+  {
+    "id": "134",
+    "title": "A cura de um cego de nascença",
+    "references": [
+      "João 9:1-41"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "134 John 9:1-41"
+  },
+  {
+    "id": "135",
+    "title": "O pastor das ovelhas",
+    "references": [
+      "João 10:1-21"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "135 John 10:1-21"
+  },
+  {
+    "id": "136",
+    "title": "A missão dos setenta",
+    "references": [
+      "Lucas 10:1-24"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "136 Luke 10:1-24"
+  },
+  {
+    "id": "137",
+    "title": "O bom samaritano",
+    "references": [
+      "Lucas 10:25-37"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "137 Luke 10:25-37"
+  },
+  {
+    "id": "138",
+    "title": "Marta e Maria",
+    "references": [
+      "Lucas 10:38-42"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "138 Luke 10:38-42"
+  },
+  {
+    "id": "139",
+    "title": "Jesus ensina a orar",
+    "references": [
+      "Lucas 11:1-13"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "139 Luke 11:1-13"
+  },
+  {
+    "id": "140",
+    "title": "Jesus e Belzebu",
+    "references": [
+      "Lucas 11:14-36"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "140 Luke 11:14-36"
+  },
+  {
+    "id": "141",
+    "title": "Jesus censura os fariseus e os escribas",
+    "references": [
+      "Lucas 11:37-54"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "141 Luke 11:37-54"
+  },
+  {
+    "id": "142",
+    "title": "Jesus adverte contra a hipocrisia",
+    "references": [
+      "Lucas 12:1-21"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "142 Luke 12:1-21"
+  },
+  {
+    "id": "143",
+    "title": "As preocupações",
+    "references": [
+      "Lucas 12:22-48"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "142b Luke 12:22-48"
+  },
+  {
+    "id": "144",
+    "title": "Jesus traz fogo e divisão à terra",
+    "references": [
+      "Lucas 12:49-59"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "142c Luke 12:49-59"
+  },
+  {
+    "id": "145",
+    "title": "Arrepender-se ou perecer",
+    "references": [
+      "Lucas 13:1-9"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "143 Luke 13:1-9"
+  },
+  {
+    "id": "146",
+    "title": "A cura de uma mulher enferma num sábado",
+    "references": [
+      "Lucas 13:10-21"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "144 Luke 13:10-21"
+  },
+  {
+    "id": "147",
+    "title": "A Festa da Dedicação. O povo rejeita Jesus",
+    "references": [
+      "João 10:22-39"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "145 John 10:22-39"
+  },
+  {
+    "id": "148",
+    "title": "João 10:40-42",
+    "references": [
+      "João 10:40-42"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "146 John 10:40-42"
+  },
+  {
+    "id": "149",
+    "title": "A porta estreita",
+    "references": [
+      "Lucas 13:22-35"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "147 Luke 13:22-35"
+  },
+  {
+    "id": "150",
+    "title": "A cura de um hidrópico",
+    "references": [
+      "Lucas 14:1-24"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "148 Luke 14:1-24"
+  },
+  {
+    "id": "151",
+    "title": "As condições para ser discípulo de Jesus",
+    "references": [
+      "Lucas 14:25-35"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "149 Luke 14:25-35"
+  },
+  {
+    "id": "152",
+    "title": "A parábola da ovelha perdida",
+    "references": [
+      "Lucas 15:1-32"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "150 Luke 15:1-32"
+  },
+  {
+    "id": "153",
+    "title": "A parábola do administrador infiel",
+    "references": [
+      "Lucas 16:1-17:10"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "151 Luke 16:1-17:10"
+  },
+  {
+    "id": "154",
+    "title": "A morte de Lázaro",
+    "references": [
+      "João 11:1-44"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "152 John 11:1-44"
+  },
+  {
+    "id": "155",
+    "title": "O plano para matar Jesus",
+    "references": [
+      "João 11:45-54"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "153 John 11:45-54"
+  },
+  {
+    "id": "156",
+    "title": "A cura de dez leprosos",
+    "references": [
+      "Lucas 17:11-37"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "154 Luke 17:11-37"
+  },
+  {
+    "id": "157",
+    "title": "A parábola do juiz iníquo",
+    "references": [
+      "Lucas 18:1-14"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "155 Luke 18:1-14"
+  },
+  {
+    "id": "158",
+    "title": "A respeito do divórcio",
+    "references": [
+      "Marcos 10:1-12",
+      "Mateus 19:1-12"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "156 Mark 10:1-12 Matthew 19:1-12"
+  },
+  {
+    "id": "159",
+    "title": "Jesus abençoa as crianças",
+    "references": [
+      "Marcos 10:13-16",
+      "Mateus 19:13-15",
+      "Lucas 18:15-17"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "157 Mark 10:13-16 Matthew 19:13-15 Luke 18:15-17"
+  },
+  {
+    "id": "160",
+    "title": "O jovem rico",
+    "references": [
+      "Marcos 10:17-31",
+      "Mateus 19:16-20:16",
+      "Lucas 18:18-30"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "158 Mark 10:17-31 Matthew 19:16-20:16 Luke 18:18-30"
+  },
+  {
+    "id": "161",
+    "title": "Jesus ainda outra vez prediz sua morte e ressurreição",
+    "references": [
+      "Marcos 10:32-45",
+      "Mateus 20:17-28",
+      "Lucas 18:31-34"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "159 Mark 10:32-45 Matthew 20:17-28 Luke 18:31-34"
+  },
+  {
+    "id": "162",
+    "title": "A cura do cego de Jericó",
+    "references": [
+      "Marcos 10:46-52",
+      "Mateus 20:29-34",
+      "Lucas 18:35-43"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "160 Mark 10:46-52 Matthew 20:29-34 Luke 18:35-43"
+  },
+  {
+    "id": "163",
+    "title": "Zaqueu, o publicano",
+    "references": [
+      "Lucas 19:1-28"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "160a Luke 19:1-28"
+  },
+  {
+    "id": "164",
+    "title": "O plano para matar Lázaro",
+    "references": [
+      "João 11:55-12:1,12:9-11"
+    ],
+    "sourceNote": "6I83FCFF",
+    "sourceHeading": "161 John 11:55-12:1, 12:9-11"
+  },
+  {
+    "id": "165",
+    "title": "Jesus entra em Jerusalém",
+    "references": [
+      "Marcos 11:1-11",
+      "Mateus 21:1-11,14-17",
+      "Lucas 19:29-44",
+      "João 12:12-19"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "162 Mark 11:1-11 Matthew 21:1-11, 14-17 Luke 19:29-44 John 12:12-19 Domingo de Ramos"
+  },
+  {
+    "id": "166",
+    "title": "A figueira sem fruto",
+    "references": [
+      "Marcos 11:12-18",
+      "Mateus 21:18-19,12-13",
+      "Lucas 19:45-48"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "162a Mark 11:12-18 Matthew 21:18-19, 12-13 Luke 19:45-48 Segunda"
+  },
+  {
+    "id": "167",
+    "title": "Alguns gregos desejam ver Jesus",
+    "references": [
+      "João 12:20-50"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "163 John 12:20-50"
+  },
+  {
+    "id": "168",
+    "title": "A lição da figueira",
+    "references": [
+      "Marcos 11:19-25",
+      "Mateus 21:19-22",
+      "Lucas 21:37-38"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "164 Mark 11:19-25 Matthew 21:19-22 Luke 21:37-38 Terça"
+  },
+  {
+    "id": "169",
+    "title": "A autoridade de Jesus",
+    "references": [
+      "Marcos 11:27-12:12",
+      "Mateus 21:23-22:14",
+      "Lucas 20:1-19"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "165 Mark 11:27-12:12 Matthew 21:23-22:14 Luke 20:1-19"
+  },
+  {
+    "id": "170",
+    "title": "A questão do imposto",
+    "references": [
+      "Marcos 12:13-17",
+      "Mateus 22:15-22",
+      "Lucas 20:20-26"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "166 Mark 12:13-17 Matthew 22:15-22 Luke 20:20-26"
+  },
+  {
+    "id": "171",
+    "title": "Os saduceus e a ressurreição",
+    "references": [
+      "Marcos 12:18-27",
+      "Mateus 22:23-33",
+      "Lucas 20:27-40"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "167 Mark 12:18-27 Matthew 22:23-33 Luke 20:27-40"
+  },
+  {
+    "id": "172",
+    "title": "O grande mandamento",
+    "references": [
+      "Marcos 12:28-34",
+      "Mateus 22:34-40"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "168 Mark 12:28-34 Matthew 22:34-40"
+  },
+  {
+    "id": "173",
+    "title": "O Cristo, filho de Davi",
+    "references": [
+      "Marcos 12:35-37",
+      "Mateus 22:41-46",
+      "Lucas 20:41-44"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "169 Mark 12:35-37 Matthew 22:41-46 Luke 20:41-44"
+  },
+  {
+    "id": "174",
+    "title": "Jesus censura os escribas",
+    "references": [
+      "Marcos 12:38-40",
+      "Mateus 23:1-39",
+      "Lucas 20:45-47"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "170 Mark 12:38-40 Matthew 23:1-39 Luke 20:45-47"
+  },
+  {
+    "id": "175",
+    "title": "A oferta da viúva pobre",
+    "references": [
+      "Marcos 12:41-44",
+      "Lucas 21:1-4"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "171 Mark 12:41-44 Luke 21:1-4"
+  },
+  {
+    "id": "176",
+    "title": "O sermão profético",
+    "references": [
+      "Marcos 13:1-37",
+      "Mateus 24-25",
+      "Lucas 21:5-36"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "172 Mark 13:1-37 Matthew 24-25 Luke 21:5-36"
+  },
+  {
+    "id": "177",
+    "title": "O plano para matar Jesus",
+    "references": [
+      "Marcos 14:1-2",
+      "Mateus 26:1-5",
+      "Lucas 22:1-2"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "173 Mark 14:1-2 Matthew 26:1-5 Luke 22:1-2 Quarta"
+  },
+  {
+    "id": "178",
+    "title": "Jesus é ungido em Betânia",
+    "references": [
+      "Marcos 14:3-9",
+      "Mateus 26:6-13",
+      "João 12:2-8"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "174 Mark 14:3-9 Matthew 26:6-13 John 12:2-8"
+  },
+  {
+    "id": "179",
+    "title": "O pacto da traição",
+    "references": [
+      "Marcos 14:10-11",
+      "Mateus 26:14-16",
+      "Lucas 22:3-6"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "175 Mark 14:10-11 Matthew 26:14-16 Luke 22:3-6"
+  },
+  {
+    "id": "180",
+    "title": "Os discípulos preparam a Páscoa",
+    "references": [
+      "Marcos 14:12-16",
+      "Mateus 26:17-19",
+      "Lucas 22:7-13"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "176 Mark 14:12-16 Matthew 26:17-19 Luke 22:7-13 Quinta"
+  },
+  {
+    "id": "181",
+    "title": "Quem é o maior",
+    "references": [
+      "Marcos 14:17",
+      "Mateus 26:20",
+      "Lucas 22:14-16,24-30"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "177 Mark 14:17 Matthew 26:20 Luke 22:14-16, 24-30"
+  },
+  {
+    "id": "182",
+    "title": "Jesus lava os pés dos discípulos",
+    "references": [
+      "João 13:1-20"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "178 John 13:1-20"
+  },
+  {
+    "id": "183",
+    "title": "O traidor é indicado",
+    "references": [
+      "Marcos 14:18-21",
+      "Mateus 26:21-25",
+      "Lucas 22:21-23",
+      "João 13:21-30"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "179 Mark 14:18-21 Matthew 26:21-25 Luke 22:21-23 John 13:21-30"
+  },
+  {
+    "id": "184",
+    "title": "Pedro é avisado",
+    "references": [
+      "Marcos 14:27-31",
+      "Mateus 26:31-35",
+      "Lucas 22:31-38",
+      "João 13:31-38"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "180 Mark 14:27-31 Matthew 26:31-35 Luke 22:31-38 John 13:31-38"
+  },
+  {
+    "id": "185",
+    "title": "A Ceia do Senhor",
+    "references": [
+      "Marcos 14:22-25",
+      "Mateus 26:26-29",
+      "Lucas 22:17-201"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "181 Mark 14:22-25 Matthew 26:26-29 Luke 22:17-20 1 Corinthians 11:23-26"
+  },
+  {
+    "id": "186",
+    "title": "Jesus, o caminho para o Pai",
+    "references": [
+      "João 14"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "182 John 14"
+  },
+  {
+    "id": "187",
+    "title": "A videira e os ramos",
+    "references": [
+      "João 15-16"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "183 John 15-16"
+  },
+  {
+    "id": "188",
+    "title": "A oração sacerdotal de Jesus",
+    "references": [
+      "João 17"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "184 John 17"
+  },
+  {
+    "id": "189",
+    "title": "Jesus no Getsêmani",
+    "references": [
+      "Marcos 14:26,32-42",
+      "Mateus 26:30,36-46",
+      "Lucas 22:39-46",
+      "João 18:1"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "185 Mark 14:26, 32-42 Matthew 26:30, 36-46 Luke 22:39-46 John 18:1"
+  },
+  {
+    "id": "190",
+    "title": "Jesus é preso",
+    "references": [
+      "Marcos 14:43-52",
+      "Mateus 26:47-56",
+      "Lucas 22:47-53",
+      "João 18:2-12"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "186 Mark 14:43-52 Matthew 26:47-56 Luke 22:47-53 John 18:2-12"
+  },
+  {
+    "id": "191",
+    "title": "Jesus diante de Anás",
+    "references": [
+      "João 18:12-14,19-23"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "187 John 18:12-14, 19-23"
+  },
+  {
+    "id": "192",
+    "title": "Jesus diante do Sinédrio",
+    "references": [
+      "Marcos 14:53,55-65",
+      "Mateus 26:57,59-68",
+      "Lucas 22:54,63-65",
+      "João 18:24"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "188 Mark 14:53, 55-65 Matthew 26:57, 59-68 Luke 22:54, 63-65 John 18:24"
+  },
+  {
+    "id": "193",
+    "title": "Pedro nega Jesus",
+    "references": [
+      "Marcos 14:54,66-72",
+      "Mateus 26:58,69-75",
+      "Lucas 22:54-62",
+      "João 18:15-18,25-27"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "189 Mark 14:54, 66-72 Matthew 26:58, 69-75 Luke 22:54-62 John 18:15-18, 25-27"
+  },
+  {
+    "id": "194",
+    "title": "Jesus entregue a Pilatos",
+    "references": [
+      "Marcos 15:1",
+      "Mateus 27:1",
+      "Lucas 22:66-71"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "190 Mark 15:1 Matthew 27:1 Luke 22:66-71 Sexta"
+  },
+  {
+    "id": "195",
+    "title": "A morte de Judas",
+    "references": [
+      "Mateus 27:3-10",
+      "Atos 1:18-19"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "191 Matthew 27:3-10 Acts 1:18-19"
+  },
+  {
+    "id": "196",
+    "title": "Jesus diante de Pilatos",
+    "references": [
+      "Marcos 15:1-5",
+      "Mateus 27:2,11-14",
+      "Lucas 23:1-5",
+      "João 18:28-38"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "192 Mark 15:1-5 Matthew 27:2, 11-14 Luke 23:1-5 John 18:28-38"
+  },
+  {
+    "id": "197",
+    "title": "Jesus diante de Herodes",
+    "references": [
+      "Lucas 23:6-12"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "193 Luke 23:6-12"
+  },
+  {
+    "id": "198",
+    "title": "Jesus é condenado à morte",
+    "references": [
+      "Marcos 15:6-15",
+      "Mateus 27:15-26",
+      "Lucas 23:13-25",
+      "João 18:39-19:16"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "194 Mark 15:6-15 Matthew 27:15-26 Luke 23:13-25 John 18:39-19:16"
+  },
+  {
+    "id": "199",
+    "title": "Os soldados zombam de Jesus",
+    "references": [
+      "Marcos 15:16-19",
+      "Mateus 27:27-30"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "195 Mark 15:16-19 Matthew 27:27-30"
+  },
+  {
+    "id": "200",
+    "title": "A crucificação de Jesus",
+    "references": [
+      "Marcos 15:20-23",
+      "Mateus 27:31-34",
+      "Lucas 23:26-33",
+      "João 19:16-17"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "196 Mark 15:20-23 Matthew 27:31-34 Luke 23:26-33 John 19:16-17"
+  },
+  {
+    "id": "201",
+    "title": "A crucificação de Jesus",
+    "references": [
+      "Marcos 15:24-32",
+      "Mateus 27:35-44",
+      "Lucas 23:33-43",
+      "João 19:18-27"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "197 Mark 15:24-32 Matthew 27:35-44 Luke 23:33-43 John 19:18-27"
+  },
+  {
+    "id": "202",
+    "title": "A morte de Jesus",
+    "references": [
+      "Marcos 15:33-37",
+      "Mateus 27:45-50",
+      "Lucas 23:44-46",
+      "João 19:28-30"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "198 Mark 15:33-37 Matthew 27:45-50 Luke 23:44-46 John 19:28-30"
+  },
+  {
+    "id": "203",
+    "title": "Marcos 15:38-41 / Mateus 27:51-56 / Lucas 23:45,47-49",
+    "references": [
+      "Marcos 15:38-41",
+      "Mateus 27:51-56",
+      "Lucas 23:45,47-49"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "199 Mark 15:38-41 Matthew 27:51-56 Luke 23:45, 47-49"
+  },
+  {
+    "id": "204",
+    "title": "O sepultamento de Jesus",
+    "references": [
+      "Marcos 15:42-46",
+      "Mateus 27:57-60",
+      "Lucas 23:50-54",
+      "João 19:31-42"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "200 Mark 15:42-46 Matthew 27:57-60 Luke 23:50-54 John 19:31-42"
+  },
+  {
+    "id": "205",
+    "title": "A guarda do túmulo",
+    "references": [
+      "Marcos 15:47",
+      "Mateus 27:61-66",
+      "Lucas 23:55-56"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "201 Mark 15:47 Matthew 27:61-66 Luke 23:55-56 Sábado"
+  },
+  {
+    "id": "206",
+    "title": "Marcos 16:1 / Mateus 28:1",
+    "references": [
+      "Marcos 16:1",
+      "Mateus 28:1"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "202 Mark 16:1 Matthew 28:1 Domingo"
+  },
+  {
+    "id": "207",
+    "title": "Mateus 28:2-4",
+    "references": [
+      "Mateus 28:2-4"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "203 Matthew 28:2-4"
+  },
+  {
+    "id": "208",
+    "title": "A ressurreição de Jesus",
+    "references": [
+      "Marcos 16:2-8",
+      "Mateus 28:5-8",
+      "Lucas 24:1-8",
+      "João 20:1"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "204 Mark 16:2-8 Matthew 28:5-8 Luke 24:1-8 John 20:1"
+  },
+  {
+    "id": "209",
+    "title": "A ressurreição de Jesus",
+    "references": [
+      "Lucas 24:9-12",
+      "João 20:2-10"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "205 Luke 24:9-12 John 20:2-10"
+  },
+  {
+    "id": "210",
+    "title": "Jesus aparece a Maria Madalena",
+    "references": [
+      "Marcos 16:9-11",
+      "João 20:11-18"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "206 Mark 16:9-11 John 20:11-18"
+  },
+  {
+    "id": "211",
+    "title": "Mateus 28:9-10",
+    "references": [
+      "Mateus 28:9-10"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "207 Matthew 28:9-10"
+  },
+  {
+    "id": "212",
+    "title": "Os judeus subornam os guardas",
+    "references": [
+      "Mateus 28:11-15"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "208 Matthew 28:11-15"
+  },
+  {
+    "id": "213",
+    "title": "Jesus aparece a dois discípulos",
+    "references": [
+      "Marcos 16:12-13",
+      "Lucas 24:13-32"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "209 Mark 16:12-13 Luke 24:13-32"
+  },
+  {
+    "id": "214",
+    "title": "Lucas 24:33-351",
+    "references": [
+      "Lucas 24:33-351"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "210 Luke 24:33-35 1 Corinthians 15:5"
+  },
+  {
+    "id": "215",
+    "title": "Jesus aparece aos discípulos",
+    "references": [
+      "Marcos 16:14",
+      "Lucas 24:36-43",
+      "João 20:19-25"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "211 Mark 16:14 Luke 24:36-43 John 20:19-25"
+  },
+  {
+    "id": "216",
+    "title": "O objetivo deste Evangelho",
+    "references": [
+      "João 20:26-31"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "212 John 20:26-31 Segundo domingo"
+  },
+  {
+    "id": "217",
+    "title": "Jesus aparece a sete discípulos",
+    "references": [
+      "João 21"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "213 John 21"
+  },
+  {
+    "id": "218",
+    "title": "A ordem para a evangelização",
+    "references": [
+      "Marcos 16:15-18",
+      "Mateus 28:16-201"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "214 Mark 16:15-18 Matthew 28:16-20 1 Corinthians 15:6"
+  },
+  {
+    "id": "219",
+    "title": "Lucas 24:44-49 / Atos 1:3-8",
+    "references": [
+      "Lucas 24:44-49",
+      "Atos 1:3-8"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "216 Luke 24:44-49 Acts 1:3-8"
+  },
+  {
+    "id": "220",
+    "title": "A ascensão de Jesus",
+    "references": [
+      "Marcos 16:19-20",
+      "Lucas 24:50-53",
+      "Atos 1:9-12"
+    ],
+    "sourceNote": "VHWTILKA",
+    "sourceHeading": "217 Mark 16:19-20 Luke 24:50-53 Acts 1:9-12"
+  }
+]

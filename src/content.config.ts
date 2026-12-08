@@ -19,4 +19,12 @@ const leituras = defineCollection({
   }),
 });
 
-export const collections = { leituras };
+const harmonia = defineCollection({
+  loader: glob({ pattern: '*.md', base: './harmonia' }),
+  schema: z.object({
+    titulo: z.string(),
+    status: z.enum(['rascunho', 'publicado']).default('rascunho'),
+  }),
+});
+
+export const collections = { leituras, harmonia };
