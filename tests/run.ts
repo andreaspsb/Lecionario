@@ -3,6 +3,8 @@ import './bibleLinks.test';
 import './harmony.test';
 import './calendarResolution.test';
 import './localDate.test';
+import './todayReading.test';
+import './todayPage.test';
 import './homeHighlight.test';
 import './dateNavigation.test';
 import './navigationFilters.test';

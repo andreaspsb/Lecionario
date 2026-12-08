@@ -14,7 +14,7 @@ Consulte [escopo e critérios](docs/harmonia.md), [modelo de comentário](docs/h
 
 - **Página inicial** — exibe a leitura litúrgica corrente ou o domingo mais recente
 - **Próximos 7 dias** — atalhos na home para leituras próximas por data
-- **Hoje** — redireciona para a leitura da data atual, incluindo feriais quando houver
+- **Hoje** — redireciona para a leitura da data atual, incluindo feriais quando houver. `/hoje` e os destaques/próximos dias de `/lecionario` resolvem a data no navegador em `America/Sao_Paulo`, sem depender da data do último deploy. A home revalida a data ao recuperar o foco e a cada minuto, inclusive após a meia-noite; essas áreas exigem JavaScript. Isso não altera os snapshots dos feeds, que continuam vinculados ao build.
 - **Data** — seletor de data para localizar a leitura correspondente, com fallback para o domingo recente
 - **Calendário** — visualização mensal com a leitura resolvida para cada dia
 - **Calendário anual** — visão do ano litúrgico A/B/C com domingos e festas por estação

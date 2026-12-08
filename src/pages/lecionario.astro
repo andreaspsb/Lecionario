@@ -1,18 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import DayCard from '../components/DayCard.astro';
-import { formatarData, nomeEstacao } from '../lib/liturgicalCalendar';
-import { getHomeHighlight } from '../lib/homeHighlight';
-import { getUpcomingReadings } from '../lib/dateNavigation';
-import { getCurrentSeasonKey } from '../lib/currentSeason';
-import { getTodayInAppTimeZone } from '../lib/localDate';
-
-// Calcula o dia litúrgico atual em build time
-const hoje = getTodayInAppTimeZone();
-const destaqueHome = getHomeHighlight(hoje);
-const proximosDias = getUpcomingReadings(hoje, 7);
-const estacaoAtual = getCurrentSeasonKey(hoje);
-const base = import.meta.env.BASE_URL;
+import { parseSumarioLinks } from '../lib/sumarioParser';
+const sumarioLinks = parseSumarioLinks();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <Base title="Lecionário Comum Revisado">
@@ -21,67 +11,53 @@ const base = import.meta.env.BASE_URL;
     <p class="text-gray-400">Leituras para o culto cristão em português — Anos A, B e C</p>
   </section>
 
-  {destaqueHome ? (
+  <p id="home-status" role="status" class="mb-8 text-sm text-gray-400">Consultando as leituras de hoje...</p>
+  <noscript><p class="mb-8 text-gray-400">Ative o JavaScript para consultar as leituras pela data atual.</p></noscript>
+  <div id="home-current" hidden>
     <section class="mb-12">
       <div class="flex items-center gap-2 mb-4">
         <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-        <h2 class="text-sm font-medium text-gray-400 uppercase tracking-wider">
-          {destaqueHome.label}
-        </h2>
+        <h2 id="home-label" class="text-sm font-medium text-gray-400 uppercase tracking-wider"></h2>
       </div>
-      <p class="text-xs text-gray-500 mb-4">{formatarData(destaqueHome.displayDate)}</p>
-      <DayCard dia={destaqueHome.dia} destaque />
-    </section>
-  ) : (
-    <section class="mb-12 p-6 rounded-xl border border-gray-800 text-center text-gray-400">
-      <p>Não foi possível identificar o dia litúrgico atual.</p>
-      <a href={`${base}/navegar`} class="text-blue-400 hover:underline mt-2 inline-block">
-        Navegar pelo índice →
+      <p id="home-date" class="text-xs text-gray-500 mb-4"></p>
+      <a id="home-reading" href={`${base}/hoje`} class="block rounded-xl border border-gray-700 bg-gray-900/40 p-5 ring-1 ring-white/10 hover:bg-gray-800/50">
+        <span id="home-reading-season" class="text-xs font-medium text-gray-300"></span>
+        <h3 id="home-reading-title" class="mt-2 text-base font-semibold text-gray-100 leading-snug"></h3>
       </a>
     </section>
-  )}
-
-  {estacaoAtual && (
     <section class="mb-12 rounded-xl border border-gray-800 bg-gray-900/40 p-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p class="text-xs font-medium uppercase tracking-wider text-gray-500">Estação litúrgica</p>
-          <h2 class="mt-1 text-lg font-semibold text-gray-100">{nomeEstacao(estacaoAtual)}</h2>
+          <h2 id="home-season" class="mt-1 text-lg font-semibold text-gray-100"></h2>
         </div>
         <a href={`${base}/estacao`} class="text-sm text-blue-400 hover:underline">
           Ver sequência da estação
         </a>
       </div>
     </section>
-  )}
-
-  {proximosDias.length > 0 && (
     <section class="mb-12">
       <div class="flex items-center justify-between gap-4 mb-4">
         <h2 class="text-lg font-semibold text-gray-100">Próximos 7 dias</h2>
         <a href={`${base}/data`} class="text-sm text-blue-400 hover:underline">Escolher data</a>
       </div>
-      <div class="divide-y divide-gray-800 rounded-xl border border-gray-800 bg-gray-900/30">
-        {proximosDias.map((reading) => (
+      <div id="home-upcoming" class="divide-y divide-gray-800 rounded-xl border border-gray-800 bg-gray-900/30"></div>
+      <template id="home-upcoming-template">
           <a
-            href={`${base}/leitura/${reading.slug}`}
             class="grid gap-1 px-4 py-3 hover:bg-gray-800/40 transition-colors sm:grid-cols-[12rem_1fr]"
           >
             <div>
-              <p class="text-sm font-medium text-gray-200">{formatarData(reading.date)}</p>
-              <p class="text-xs text-gray-500">{reading.label}</p>
+              <p data-date class="text-sm font-medium text-gray-200"></p>
+              <p data-label class="text-xs text-gray-500"></p>
             </div>
             <div>
-              <p class="text-sm text-gray-100">{reading.dia.nome}</p>
-              {reading.label === 'Domingo mais recente' && (
-                <p class="text-xs text-gray-500">Referência: {formatarData(reading.sourceDate)}</p>
-              )}
+              <p data-title class="text-sm text-gray-100"></p>
+              <p data-source class="text-xs text-gray-500" hidden></p>
             </div>
           </a>
-        ))}
-      </div>
+      </template>
     </section>
-  )}
+  </div>
 
   <section>
     <h2 class="text-lg font-semibold text-gray-100 mb-4">Explorar</h2>
@@ -108,4 +84,67 @@ const base = import.meta.env.BASE_URL;
       Ver índice completo →
     </a>
   </section>
+  <script id="sumario-links" type="application/json" set:html={JSON.stringify(sumarioLinks)}></script>
 </Base>
+
+<script>
+  import { getTodayReading } from '../lib/todayReading';
+  import { getUpcomingReadingsWithLinks, type SumarioLinkLike } from '../lib/dateNavigationCore';
+  import { formatarData, nomeEstacao } from '../lib/liturgicalCalendar';
+  import { getTodayInAppTimeZone, toIsoDate } from '../lib/localDate';
+
+  const links: SumarioLinkLike[] = JSON.parse(document.getElementById('sumario-links')?.textContent ?? '[]');
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  let renderedDate = '';
+
+  function renderToday() {
+    const now = new Date();
+    const today = getTodayInAppTimeZone(now);
+    const dateKey = toIsoDate(today);
+    if (dateKey === renderedDate) return;
+    const reading = getTodayReading(links, now);
+    const status = document.getElementById('home-status')!;
+    const content = document.getElementById('home-current')!;
+    if (!reading) {
+      content.hidden = true;
+      status.hidden = false;
+      status.textContent = 'Não foi possível identificar o dia litúrgico atual.';
+      return;
+    }
+
+    const fallback = reading.label === 'Domingo mais recente';
+    document.getElementById('home-label')!.textContent = fallback ? reading.label : 'Hoje';
+    document.getElementById('home-date')!.textContent = formatarData(fallback ? reading.sourceDate : reading.date);
+    (document.getElementById('home-reading') as HTMLAnchorElement).href = `${base}/leitura/${reading.slug}`;
+    document.getElementById('home-reading-title')!.textContent = reading.dia.nome;
+    const season = nomeEstacao(reading.dia.estacao);
+    document.getElementById('home-reading-season')!.textContent = `${season} · Ano ${reading.dia.ano}`;
+    document.getElementById('home-season')!.textContent = season;
+
+    const upcoming = document.getElementById('home-upcoming')!;
+    const template = document.getElementById('home-upcoming-template') as HTMLTemplateElement;
+    upcoming.replaceChildren();
+    for (const item of getUpcomingReadingsWithLinks(today, links, 7)) {
+      const row = template.content.cloneNode(true) as DocumentFragment;
+      row.querySelector('a')!.href = `${base}/leitura/${item.slug}`;
+      row.querySelector('[data-date]')!.textContent = formatarData(item.date);
+      row.querySelector('[data-label]')!.textContent = item.label;
+      row.querySelector('[data-title]')!.textContent = item.dia.nome;
+      if (item.label === 'Domingo mais recente') {
+        const source = row.querySelector<HTMLElement>('[data-source]')!;
+        source.hidden = false;
+        source.textContent = `Referência: ${formatarData(item.sourceDate)}`;
+      }
+      upcoming.append(row);
+    }
+    renderedDate = dateKey;
+    status.hidden = true;
+    content.hidden = false;
+  }
+
+  renderToday();
+  window.addEventListener('pageshow', renderToday);
+  window.addEventListener('focus', renderToday);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) renderToday(); });
+  window.setInterval(renderToday, 60_000);
+</script>
